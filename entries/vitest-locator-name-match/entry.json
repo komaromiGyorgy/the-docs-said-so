@@ -1,0 +1,13 @@
+{
+  "title": "`getByRole` matches the whole `name`, with the same case, unless `exact` is `false`",
+  "project": "Vitest",
+  "version": "5.1.2",
+  "page": "https://vitest.dev/api/browser/locators",
+  "source": "https://raw.githubusercontent.com/vitest-dev/vitest/main/docs/api/browser/locators.md",
+  "commit": "9492769663fec4ea8d39e26ed65b4f83ebbcf5a2",
+  "sentence": "By default, matching is case-insensitive and searches for a substring.",
+  "corrected": "By default, matching is case-sensitive and requires the whole string, as set by [`browser.locators.exact`](/config/browser/locators#browser-locators-exact).",
+  "found": "2026-12-23",
+  "state": "in the docs",
+  "fixedBy": null
+}

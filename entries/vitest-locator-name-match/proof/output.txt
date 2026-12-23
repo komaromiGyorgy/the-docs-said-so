@@ -1,0 +1,29 @@
+== install
+vitest/5.1.2 linux-x64 node-v26.14.0
+
+== test
+
+ RUN  v5.1.2 .
+
+stdout | test/button.test.js > getByRole with a name, nothing set under browser.locators
+getByRole('button', {"name":"Click Me!"}) found 1
+stdout | test/button.test.js > getByRole with a name, nothing set under browser.locators
+getByRole('button', {"name":"Click"}) found 0
+stdout | test/button.test.js > getByRole with a name, nothing set under browser.locators
+getByRole('button', {"name":"click me!"}) found 0
+stdout | test/button.test.js > getByRole with a name, nothing set under browser.locators
+getByRole('button', {"name":"Click","exact":false}) found 1
+stdout | test/button.test.js > getByRole with a name, nothing set under browser.locators
+getByRole('button', {"name":"click me!","exact":false}) found 1
+stdout | test/button.test.js > getByRole with a name, nothing set under browser.locators
+click() on { name: 'Click' }: locator.click: Timeout 1000ms exceeded.
+ ✓ |chromium| test/button.test.js > getByRole with a name, nothing set under browser.locators 1198ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:51:48
+   Duration  12.33s (worker 82%, tests 18%)
+
+exit status of vitest: 0
+
+as described: a part of the name, or another case, finds nothing

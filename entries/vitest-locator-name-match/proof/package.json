@@ -1,0 +1,11 @@
+{
+  "name": "vitest-locator-name-match",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.65.1",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
