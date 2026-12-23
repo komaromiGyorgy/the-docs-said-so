@@ -3,7 +3,7 @@
 # so the text of the layer's card ends up in an HTML file.
 #
 # Steps 1 and 2 use the project in this folder: `~/utils/fmt` in the layer's Card.vue
-# names a file that only the layer has. Steps 3 to 5 change a copy, to see how far that goes.
+# names a file that only the layer has. Steps 3 to 7 change a copy, to see how far that goes.
 set -u
 cd "$(dirname "$0")" || exit 1
 export NUXT_TELEMETRY_DISABLED=1 NO_COLOR=1 FORCE_COLOR=0 CI=1
@@ -78,7 +78,7 @@ short < build.log
 looks_in_project "Could not load app/utils/fmt"
 
 echo
-echo "== 3. default settings, ~/ @/ ~~/ @@/ in a component and a composable of the layer"
+echo "== 3. default settings, imports with ~/ @/ ~~/ @@/ in a component and a composable of the layer"
 fresh
 mkdir -p $layer/app/composables $layer/lib
 echo "export const one = '~/ found the layer'" > $layer/app/utils/one.ts
@@ -132,9 +132,45 @@ build
 short < build.log | grep -m1 'Could not load'
 looks_in_project "Could not load app/assets/main\.css"
 
+# A picture that only the layer has. Its content does not matter, the build only copies it.
+picture() {
+  mkdir -p $layer/app/assets
+  echo "not a real picture" > $layer/app/assets/pic.png
+}
+
+echo
+echo "== 6. default settings, <img src=\"~/...\"> in the template of a component of the layer"
+fresh
+picture
+cat > $layer/app/components/Card.vue <<'FILE'
+<template>
+  <img src="~/assets/pic.png">
+</template>
+FILE
+build
+short < build.log | grep -m1 'ENOENT'
+looks_in_project "ENOENT.*'\./app/assets/pic\.png'"
+
+echo
+echo "== 7. default settings, url(~/...) without quotes in the style of a component of the layer"
+fresh
+picture
+cat > $layer/app/components/Card.vue <<'FILE'
+<template>
+  <p>card</p>
+</template>
+
+<style>
+p { background: url(~/assets/pic.png) }
+</style>
+FILE
+build
+short < build.log | grep -m1 'ENOENT'
+looks_in_project "ENOENT.*'\./app/assets/pic\.png'"
+
 echo
 if [ "$failed" -ne 0 ]; then
   echo "NOT as described, see above"
   exit 1
 fi
-echo "as described: in components and composables of a layer the aliases point into the layer"
+echo "as described: in components and composables of a layer, imports with these aliases find the layer"

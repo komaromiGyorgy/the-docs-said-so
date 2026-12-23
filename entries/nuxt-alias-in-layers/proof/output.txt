@@ -7,24 +7,52 @@ Building Nuxt for production...
 ● Nuxt 4.7.1 (with Nitro 2.14.0, Vite 8.4.5 and Vue 3.5.48)
 ● Setting up modules
 ● Preparing app
+● Preparing app (5.00s · total 6.45s)
 ● Deploy target: static
 ● Generating types
 ● Building
 [warn] The `css.devSourcemap` option is deprecated. Please use `dev.sourcemap.css` instead.
 ● Bundling client
+[warn] [PLUGIN_TIMINGS] JavaScript callbacks ran for 3.1s of the 4.1s build (75%).
+
+  total  %build  calls  avg  max  callback
+      -       -     10    -    -  plugin nuxt:ssr-styles:client · resolveId
+      -       -      5    -    -  plugin nuxt:resolve-bare-imports · resolveId
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
 [warn] The `css.devSourcemap` option is deprecated. Please use `dev.sourcemap.css` instead.
 ● Bundling server
+● Bundling server (11.3s · total 21.6s)
+[warn] [PLUGIN_TIMINGS] JavaScript callbacks ran for 3.8s of the 5.8s build (65%).
+
+  total  %build  calls    avg    max  callback
+   1.0s     18%      2  510ms  623ms  plugin vite:css · transform
+      -       -     60      -      -  plugin nuxt:resolve-externals:external · resolveId
+      -       -     98      -      -  plugin nuxt:ssr-styles:ssr · transform
+      -       -     12      -      -  plugin nuxt:ssr-styles:ssr · resolveId
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
 ● Prerendering routes
-◆ Client (vite) built in 1.31s · 206.90 kB (76.23 kB gzip)
-  Server (vite) built in 482ms · 89.64 kB
-  Prerendered 4 routes in 3.04s
-  /200.html                                                 223ms
-  /404.html                                                 224ms
-  /                                                         235ms
-  /_payload.json?_b=5f1768b2-04f6-4de9-aac3-36e9494f15c2  skipped
-  /_payload.json                                              6ms
-◆ Build complete in 9.14s
-  config 848ms · modules 92ms · app 1.44s · types 714ms · build 6.04s
+● Prerendering routes 0/3 (18.2s · total 28.5s)
+● Prerendering routes 0/3 (24.3s · total 34.7s)
+◆ Client (vite) built in 3.98s · 206.90 kB (76.23 kB gzip)
+  Server (vite) built in 5.63s · 89.64 kB
+  Prerendered 4 routes in 12.1s
+  /200.html                                                 516ms
+  /404.html                                                 520ms
+  /                                                         588ms
+  /_payload.json?_b=d139bdea-a640-432d-b4c0-1b162b31d1e5  skipped
+  /_payload.json                                            136ms
+◆ Build complete in 36.4s
+  config 1.05s · modules 407ms · app 6.55s · types 2.29s · build 26.1s
 ◆ You can now deploy .output/public to any static hosting
 exit status of nuxt generate: 0
 in .output/public/index.html: <p>card: formatted by the fmt.ts of the layer</p>
@@ -35,12 +63,13 @@ Building Nuxt for production...
 ● Nuxt 4.7.1 (with Nitro 2.14.0, Vite 8.4.5 and Vue 3.5.48)
 ● Setting up modules
 ● Preparing app
+● Preparing app (5.75s · total 8.45s)
 ● Deploy target: static
 ● Generating types
 ● Building
 [warn] The `css.devSourcemap` option is deprecated. Please use `dev.sourcemap.css` instead.
 ● Bundling client
-[error] ✗ Build failed in 1.18s
+[error] ✗ Build failed in 2.35s
 [error] Build failed with 1 error:
 
 [UNLOADABLE_DEPENDENCY] Could not load app/utils/fmt
@@ -64,7 +93,7 @@ Building Nuxt for production...
 
 exit status of nuxt generate: 1
 
-== 3. default settings, ~/ @/ ~~/ @@/ in a component and a composable of the layer
+== 3. default settings, imports with ~/ @/ ~~/ @@/ in a component and a composable of the layer
 exit status of nuxt generate: 0
 in .output/public/index.html: <p>component: ~/ found the layer, @/ found the layer, ~~/ found the layer, @@/ found the layer; composable: ~/ found the layer, @/ found the layer, ~~/ found the layer, @@/ found the layer</p>
 
@@ -76,4 +105,12 @@ exit status of nuxt generate: 1
 [UNLOADABLE_DEPENDENCY] Could not load app/assets/main.css
 exit status of nuxt generate: 1
 
-as described: in components and composables of a layer the aliases point into the layer
+== 6. default settings, <img src="~/..."> in the template of a component of the layer
+Error: ENOENT: no such file or directory, open './app/assets/pic.png'
+exit status of nuxt generate: 1
+
+== 7. default settings, url(~/...) without quotes in the style of a component of the layer
+Error: [postcss] ENOENT: no such file or directory, open './app/assets/pic.png'
+exit status of nuxt generate: 1
+
+as described: in components and composables of a layer, imports with these aliases find the layer

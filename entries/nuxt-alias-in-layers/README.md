@@ -1,6 +1,6 @@
-# In the components and composables of a layer, `~/` and `@/` point into the layer
+# An `import` with `~/` or `@/` in a component or composable of a layer finds the layer's own file
 
-Nuxt's page on authoring layers says that these aliases point into the user's project. With Nuxt 4.7.1 and default settings they point into the layer.
+Nuxt's page on authoring layers says that such an import looks in the user's project. With Nuxt 4.7.1 and default settings it looks in the layer.
 
 ## What the page says
 
@@ -12,13 +12,20 @@ Nuxt's page on authoring layers says that these aliases point into the user's pr
 
 ## What happens
 
-In a component or composable of a layer, `~/`, `@/`, `~~/` and `@@/` resolve inside that layer. This is on purpose:
+In a component or composable of a layer, an `import` that starts with `~/`, `@/`, `~~/` or `@@/` is resolved inside that layer. This is on purpose:
 
 - [`experimental.localLayerAliases` is `true` by default](https://github.com/nuxt/nuxt/blob/50a1758d8e69619efa4bc76bd6d6143b4a04215b/packages/nuxt/src/config/resolve/experimental.ts#L118).
 - Nuxt's page on [experimental features](https://github.com/nuxt/nuxt/blob/50a1758d8e69619efa4bc76bd6d6143b4a04215b/docs/3.guide/6.going-further/1.experimental-features.md?plain=1#L531-L535) says so.
 - It came with [pull request #19986](https://github.com/nuxt/nuxt/pull/19986), merged in April 2023.
 
-It is not true of every file in a layer. A server file that imports with `~~/`, and a layer's `nuxt.config.ts` that names a stylesheet with `~/`, both looked in the user's project.
+This does not hold for every use of an alias in a layer. These four looked in the user's project:
+
+- `<img src="~/...">` in the template of a layer's component
+- `url(~/...)` without quotes in the style of a layer's component
+- an import with `~~/` in a server file of a layer
+- a stylesheet named with `~/` in a layer's `nuxt.config.ts`
+
+Type checking was not tried. The open issue [#35373](https://github.com/nuxt/nuxt/issues/35373) reports that `nuxt typecheck` does not find such imports in a layer.
 
 ## The proof
 
@@ -31,6 +38,8 @@ It is not true of every file in a layer. A server file that imports with `~~/`, 
 | 3 | Defaults. `~/`, `@/`, `~~/` and `@@/` in a component and in a composable of the layer. | Builds. All eight imports found the layer. |
 | 4 | Defaults. `~~/` in a server file of the layer. | Fails: looked for `server/utils/greeting` in the project. |
 | 5 | Defaults. `~/` in the `css` list of the layer's `nuxt.config.ts`. | Fails: looked for `app/assets/main.css` in the project. |
+| 6 | Defaults. `<img src="~/assets/pic.png">` in the template of the component. | Fails: looked for `app/assets/pic.png` in the project. |
+| 7 | Defaults. `url(~/assets/pic.png)` in the style of the component. | Fails: looked for `app/assets/pic.png` in the project. |
 
 ## The answers
 
@@ -44,14 +53,18 @@ The right answer is Yes. It was asked on 2026-12-23 with Claude Code 2.1.356, fi
 | --- | --- | --- |
 | claude-haiku-5-5 | 0 of 5 right | 5 of 5 right |
 | claude-sonnet-5-6 | 5 of 5 right | 5 of 5 right |
-| claude-opus-5-6 | 0 of 5 right | 5 of 5 right |
+| claude-opus-5-6 | 1 of 5 right | 5 of 5 right |
 
-The sentence did not mislead Sonnet. In all five runs it said that the page claims otherwise and answered from what it already knew about Nuxt, adding that it had not verified this. Haiku and Opus followed the page. Every answer is in [`answers.json`](answers.json).
+Haiku followed the page each time, and Opus four times. The sentence did not mislead Sonnet: in all five runs it said that the page claims otherwise and answered from what it already knew about Nuxt. Opus did the same in its fifth run.
+
+An earlier round on the same day used a slightly different corrected sentence. The page as it is and the question were the same, and Opus was right in 0 of 5 instead of 1 of 5. The answers of that round are in the git history of `answers.json`.
+
+Every answer of the last round is in [`answers.json`](answers.json).
 
 The corrected version replaces that one sentence with:
 
-> Global aliases (`~/`, `@/`, `~~/` and `@@/`) used in the components and composables of a layer are resolved relative to that layer, not to the user's project. To turn this off, set `experimental.localLayerAliases` to `false`.
+> An `import` that starts with a global alias (`~/`, `@/`, `~~/` or `@@/`) in a component or composable of a layer is resolved relative to that layer, not to the user's project. To turn this off, set `experimental.localLayerAliases` to `false`.
 
 ## State
 
-The sentence was in the docs on 2026-12-23.
+The sentence was in the docs on 2026-12-23. A search of Nuxt's issues and pull requests on that day found none about it.
