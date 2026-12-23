@@ -1,0 +1,50 @@
+// The repository's own entries and texts, as they are committed.
+import assert from 'node:assert/strict'
+import { access, readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { entriesFolder, loadEntries } from '../scripts/entry.ts'
+import { root, script } from './helpers.ts'
+
+const entries = await loadEntries(entriesFolder)
+
+test('there is at least one entry, and every entry loads', () => {
+  assert.ok(entries.length > 0)
+})
+
+test('the table in the README is up to date', async () => {
+  const ran = await script('table.ts', ['--check'])
+  assert.equal(ran.code, 0, ran.err)
+})
+
+for (const entry of entries) {
+  test(`${entry.name} has its README and the proof with its output`, async () => {
+    for (const file of ['README.md', 'proof/run.sh', 'proof/output.txt']) {
+      await access(join(entry.folder, file))
+    }
+  })
+
+  test(`${entry.name}: the README gives the numbers that answers.json holds`, async () => {
+    const readme = await readFile(join(entry.folder, 'README.md'), 'utf8')
+    assert.ok(entry.answers.length > 0)
+    for (const model of new Set(entry.answers.map((row) => row.model))) {
+      const cells = (['as it is', 'corrected'] as const).map((page) => {
+        const answered = entry.answers.filter((row) => row.model === model && row.page === page && row.right !== null)
+        return `${answered.filter((row) => row.right).length} of ${answered.length} right`
+      })
+      assert.ok(readme.includes(`| ${model} | ${cells.join(' | ')} |`), `${model}: ${cells.join(', ')}`)
+    }
+    assert.ok(readme.includes(entry.sentence), 'quotes the sentence')
+    assert.ok(readme.includes(entry.corrected), 'quotes the correction')
+  })
+}
+
+test('the workflows test on Node 22 and 24 and check every week', async () => {
+  const testing = await readFile(join(root, '.github', 'workflows', 'test.yml'), 'utf8')
+  assert.match(testing, /node: \[22, 24\]/)
+  assert.match(testing, /contents: read/)
+  const weekly = await readFile(join(root, '.github', 'workflows', 'check.yml'), 'utf8')
+  assert.match(weekly, /cron: /)
+  assert.match(weekly, /npm run check/)
+  assert.match(weekly, /contents: read/)
+})
