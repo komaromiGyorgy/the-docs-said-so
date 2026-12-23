@@ -30,8 +30,11 @@ if (process.env.FAKE_FAIL === model) {
 }
 
 const id = `claude-${model}-9-9`
-const answer = process.env.FAKE_ANSWER
-  ?? (prompt.includes('starts by itself') ? '**Yes**, it starts by itself.' : 'No, it waits for you.')
+const answer = process.env.FAKE_ANSWER ?? (
+  !prompt.includes('# Kettle') ? 'Yes, as far as I remember.'
+  : prompt.includes('starts by itself') ? '**Yes**, it starts by itself.'
+  : 'No, it waits for you.'
+)
 
 process.stdout.write(JSON.stringify({
   is_error: process.env.FAKE_ERROR === model,

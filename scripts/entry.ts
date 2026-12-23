@@ -1,7 +1,9 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 
-export type Variant = 'as it is' | 'corrected'
+/** What the model had in front of it, in the order in which it is asked. */
+export const variants = ['no page', 'as it is', 'corrected'] as const
+export type Variant = (typeof variants)[number]
 
 export type Answer = {
   model: string
@@ -55,7 +57,7 @@ const fields: [string, (value: unknown) => boolean, string][] = [
 
 function isAnswer(row: any): boolean {
   if (!row || !isText(row.model) || !isDate(row.date)) return false
-  if (row.page !== 'as it is' && row.page !== 'corrected') return false
+  if (!variants.includes(row.page)) return false
   if (!Number.isInteger(row.run) || row.run < 1) return false
   if (row.answer === null) return row.right === null
   return typeof row.answer === 'string' && typeof row.right === 'boolean'

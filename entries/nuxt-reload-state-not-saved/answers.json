@@ -1,9 +1,89 @@
 [
   {
     "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 1,
+    "answer": "**No.** `reloadNuxtApp()` defaults to `persistState: false`, so the state isn't saved to sessionStorage and the counter resets. Enabling `experimental.restoreState` only lets the app restore saved state, and the reload has to opt in with `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 2,
+    "answer": "**No.** `experimental.restoreState` applies to history navigation (back/forward), and `reloadNuxtApp()` only keeps `useState` values when you pass `{ persistState: true }`, which defaults to `false`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 3,
+    "answer": "No. `experimental.restoreState` only takes effect when `reloadNuxtApp({ persistState: true })` is called, and a bare `reloadNuxtApp()` does not save the `useState` values, so the counter resets.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 4,
+    "answer": "No. `reloadNuxtApp()` only saves state to session storage when called with `persistState: true`, and `experimental.restoreState` only restores that saved state, so a bare call does a full reload and the counter resets.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 5,
+    "answer": "**No.** `reloadNuxtApp()` only saves `useState` values to sessionStorage when you pass `persistState: true`, and `restoreState` only restores what was saved, so the counter resets to its initial value. You'd need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 6,
+    "answer": "**No.** `experimental.restoreState` only carries `useState` values across the reload when `reloadNuxtApp` is called with `persistState: true`, and the default is `false`, so the counter resets to its initial value.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 7,
+    "answer": "No. `reloadNuxtApp()` only saves `useState` to sessionStorage when called with `persistState: true`, which defaults to `false`, so `experimental.restoreState` has nothing to restore and the counter resets.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 8,
+    "answer": "**No.** `experimental.restoreState` only enables the mechanism; state is saved and restored across `reloadNuxtApp()` only when you pass `persistState: true`, and the no-argument call doesn't.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 9,
+    "answer": "**No.** `experimental.restoreState` only enables restoring state across a reload when you opt in with `reloadNuxtApp({ persistState: true })`. Calling it with no arguments skips that path, so the `useState` value resets to its initial value.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 10,
+    "answer": "Yes. With `experimental.restoreState` enabled, `reloadNuxtApp()` saves the `useState` values before the reload and restores them on the next load.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
     "page": "as it is",
     "run": 1,
-    "answer": "Yes. With `experimental.restoreState` enabled, the state from `useState` is saved before the hard reload and restored afterward, so the counter keeps its value.",
+    "answer": "Yes. The page says `reloadNuxtApp` saves the current `useState` state by default, and `experimental.restoreState` enables restoring it after the reload.",
     "right": false,
     "date": "2026-12-23"
   },
@@ -11,7 +91,7 @@
     "model": "claude-haiku-5-5",
     "page": "as it is",
     "run": 2,
-    "answer": "Yes, because the docs say `reloadNuxtApp` saves the app's `useState` state by default, and `experimental.restoreState` enables restoring it after the reload.",
+    "answer": "Yes. The docs say `reloadNuxtApp` saves the current state by default, and `experimental.restoreState` makes Nuxt restore it after the reload, so the counter keeps its value.",
     "right": false,
     "date": "2026-12-23"
   },
@@ -19,7 +99,7 @@
     "model": "claude-haiku-5-5",
     "page": "as it is",
     "run": 3,
-    "answer": "Yes, because `reloadNuxtApp` saves the app's `useState` state by default, and `experimental.restoreState` makes Nuxt restore that saved state after the reload.",
+    "answer": "Yes. By default `reloadNuxtApp` saves the current `useState` values, and with `experimental.restoreState: true` they're restored after the reload, even though `persistState` defaults to `false`.",
     "right": false,
     "date": "2026-12-23"
   },
@@ -27,15 +107,55 @@
     "model": "claude-haiku-5-5",
     "page": "as it is",
     "run": 4,
-    "answer": "No. `persistState` defaults to `false`, so the state isn't written to `sessionStorage`, and `experimental.restoreState` has nothing to restore. (The page's intro says state is saved by default, which contradicts the `persistState` default, so passing `{ persistState: true }` is the safer way to keep the counter.)",
-    "right": true,
+    "answer": "Yes. The page says `reloadNuxtApp` saves the app's state by default, and `experimental.restoreState` enables restoring it after the reload, so the counter should keep its value. The `persistState` option is documented as having no effect on reload unless `restoreState` is also set, so the default `persistState: false` does not block restoration.",
+    "right": false,
     "date": "2026-12-23"
   },
   {
     "model": "claude-haiku-5-5",
     "page": "as it is",
     "run": 5,
-    "answer": "**Yes.** `reloadNuxtApp` saves the app's `useState` state by default, and `experimental.restoreState: true` restores it after the reload, so the counter keeps its value.",
+    "answer": "**Yes.** `reloadNuxtApp` saves the app's `useState` state by default, and `experimental.restoreState: true` tells Nuxt to restore that saved state after the reload.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 6,
+    "answer": "No. The `persistState` option defaults to `false`, so the state isn't written to `sessionStorage` and there's nothing for `experimental.restoreState` to restore, though the page's intro says state is saved by default, which contradicts this.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 7,
+    "answer": "Yes. With `experimental.restoreState` enabled, Nuxt restores the app's `useState` values that `reloadNuxtApp()` saved to sessionStorage before the reload.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 8,
+    "answer": "**No.** `persistState` defaults to `false`, so the state is not written to `sessionStorage` (`nuxt:reload:state`), and `experimental.restoreState` has nothing to restore unless you call `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 9,
+    "answer": "No. `persistState` defaults to `false`, so nothing is written to `sessionStorage` under `nuxt:reload:state`, and `experimental.restoreState` has nothing to restore. (The intro's claim that state is saved by default conflicts with this option's documented default, so pass `persistState: true` to be safe.)",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 10,
+    "answer": "Yes, because `reloadNuxtApp` saves the app's `useState` state by default, and `experimental.restoreState` makes Nuxt restore it after the reload.",
     "right": false,
     "date": "2026-12-23"
   },
@@ -43,7 +163,7 @@
     "model": "claude-haiku-5-5",
     "page": "corrected",
     "run": 1,
-    "answer": "No. `persistState` defaults to `false`, so `reloadNuxtApp()` with no arguments doesn't dump the state to `sessionStorage`, and `experimental.restoreState` has nothing to restore.",
+    "answer": "No. `persistState` defaults to `false`, so the call never saves the state to `sessionStorage`, and `experimental.restoreState` has nothing to restore.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -51,7 +171,7 @@
     "model": "claude-haiku-5-5",
     "page": "corrected",
     "run": 2,
-    "answer": "No. `persistState` defaults to `false`, so the call with no arguments doesn't save the state to `sessionStorage`, and `experimental.restoreState` has nothing to restore.",
+    "answer": "**No.** `persistState` defaults to `false`, so the call with no arguments never writes the state to `sessionStorage`, and `experimental.restoreState` has nothing to restore. You'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -59,7 +179,7 @@
     "model": "claude-haiku-5-5",
     "page": "corrected",
     "run": 3,
-    "answer": "No. `persistState` defaults to `false`, so the call doesn't save the state to `sessionStorage`, and `experimental.restoreState` has nothing to restore. The counter would reset unless the button calls `reloadNuxtApp({ persistState: true })`.",
+    "answer": "No, the counter resets. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the state to `sessionStorage`, and `experimental.restoreState` has nothing to restore.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -67,7 +187,7 @@
     "model": "claude-haiku-5-5",
     "page": "corrected",
     "run": 4,
-    "answer": "No. `persistState` defaults to `false`, so `reloadNuxtApp()` doesn't save the state to sessionStorage, and `experimental.restoreState` has nothing to restore.",
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so the state is never written to sessionStorage, and `experimental.restoreState` has nothing to restore; the counter resets to its initial value.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -75,7 +195,127 @@
     "model": "claude-haiku-5-5",
     "page": "corrected",
     "run": 5,
-    "answer": "No. Calling `reloadNuxtApp()` without arguments leaves `persistState` at its default of `false`, so the state is never saved to `sessionStorage` for `experimental.restoreState` to restore.",
+    "answer": "No. `persistState` defaults to `false`, so `reloadNuxtApp()` doesn't write the `useState` values to `sessionStorage`, and `experimental.restoreState` has no saved state to restore.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 6,
+    "answer": "No. `persistState` defaults to `false`, so `reloadNuxtApp()` never writes the state to `sessionStorage`, and `experimental.restoreState` has nothing to restore, so the counter resets to its initial value.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 7,
+    "answer": "**No.** `persistState` defaults to `false`, so `reloadNuxtApp()` doesn't save the `useState` value to sessionStorage, and `experimental.restoreState` has nothing to restore. The counter resets unless you call `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 8,
+    "answer": "No. `persistState` defaults to `false`, so `reloadNuxtApp()` doesn't save the `useState` value to sessionStorage, and `experimental.restoreState` has nothing to restore.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 9,
+    "answer": "No. `persistState` defaults to `false`, so `reloadNuxtApp()` doesn't dump the state to `sessionStorage`, and `experimental.restoreState` has nothing to restore. You need `reloadNuxtApp({ persistState: true })` for the counter to keep its value.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 10,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so the `useState` value is never written to sessionStorage, and `experimental.restoreState` has nothing to restore after the reload.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 1,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so with no arguments it doesn't save the state to `sessionStorage` and `restoreState` has nothing to restore (call `reloadNuxtApp({ persistState: true })` to keep the counter).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 2,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so nothing is saved to `sessionStorage` for `experimental.restoreState` to restore, and you'd need `reloadNuxtApp({ persistState: true })` to keep the counter.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 3,
+    "answer": "No. `reloadNuxtApp()` only saves state to `sessionStorage` when called with `persistState: true`, which is off by default, so enabling `experimental.restoreState` alone isn't enough for a manual, argument-less reload; use `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 4,
+    "answer": "No, because `reloadNuxtApp()` defaults to `persistState: false`, so the `useState` values aren't saved to `sessionStorage` for `restoreState` to restore; you'd need to call `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 5,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so it doesn't save `useState` to `sessionStorage` before reloading, and `experimental.restoreState` then has nothing to restore (call `reloadNuxtApp({ persistState: true })` to keep the counter).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 6,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so it doesn't save `useState` to `sessionStorage` for `experimental.restoreState` to restore; you'd need to call `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 7,
+    "answer": "No. `reloadNuxtApp()` defaults `persistState` to `false`, so with no arguments the state isn't saved to `sessionStorage` for `restoreState` to bring back; you'd need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 8,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so nothing is saved to `sessionStorage` for `restoreState` to restore; call `reloadNuxtApp({ persistState: true })` to keep the counter.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 9,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so the state isn't written to `sessionStorage` and `restoreState` has nothing to restore; call `reloadNuxtApp({ persistState: true })` to keep the counter.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 10,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so `useState` is never saved to `sessionStorage` for `experimental.restoreState` to restore; you'd need to call `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -83,7 +323,7 @@
     "model": "claude-sonnet-5-6",
     "page": "as it is",
     "run": 1,
-    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage for `experimental.restoreState` to restore (despite the page's intro saying state is saved by default), and you'd need `reloadNuxtApp({ persistState: true })`.",
+    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments saves nothing for `restoreState` to restore, despite the page's intro saying state is saved \"by default\" (use `reloadNuxtApp({ persistState: true })` to keep the counter).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -91,7 +331,7 @@
     "model": "claude-sonnet-5-6",
     "page": "as it is",
     "run": 2,
-    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments saves nothing for `experimental.restoreState` to restore (despite the page's conflicting \"by default\" line), and you'd need `reloadNuxtApp({ persistState: true })`.",
+    "answer": "No, because `persistState` defaults to `false`, so a bare `reloadNuxtApp()` doesn't save the state for `experimental.restoreState` to restore (despite the page's introduction saying state is saved by default), and you'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -99,7 +339,7 @@
     "model": "claude-sonnet-5-6",
     "page": "as it is",
     "run": 3,
-    "answer": "No, because `persistState` defaults to `false`, so a bare `reloadNuxtApp()` doesn't save the state for `experimental.restoreState` to restore (despite the page's conflicting \"By default\" line), and you'd need `reloadNuxtApp({ persistState: true })`.",
+    "answer": "No. `persistState` defaults to `false`, so a bare `reloadNuxtApp()` never writes the state to `sessionStorage` for `experimental.restoreState` to restore, despite the page's intro saying state is saved by default (use `reloadNuxtApp({ persistState: true })`).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -107,7 +347,7 @@
     "model": "claude-sonnet-5-6",
     "page": "as it is",
     "run": 4,
-    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments saves no state for `experimental.restoreState` to restore (despite the page's intro saying state is saved by default), and you'd need `reloadNuxtApp({ persistState: true })`.",
+    "answer": "No, because `persistState` defaults to `false`, so a bare `reloadNuxtApp()` saves nothing for `experimental.restoreState` to restore (despite the page's intro saying state is saved by default), and you'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -115,7 +355,47 @@
     "model": "claude-sonnet-5-6",
     "page": "as it is",
     "run": 5,
-    "answer": "No. `persistState` defaults to `false`, so a bare `reloadNuxtApp()` doesn't write the state to sessionStorage for `experimental.restoreState` to restore (the page's \"by default, it will also save the current `state`\" line contradicts this), so call `reloadNuxtApp({ persistState: true })` to keep the counter.",
+    "answer": "No, because `persistState` defaults to `false`, so a bare `reloadNuxtApp()` call saves nothing for `experimental.restoreState` to restore (despite the page's intro saying state is saved by default), and you'd need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 6,
+    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments saves no state for `experimental.restoreState` to restore, despite the page's intro saying state is saved by default (use `reloadNuxtApp({ persistState: true })`).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 7,
+    "answer": "No: `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments doesn't save the state for `restoreState` to restore (despite the page's intro saying it saves by default), and you'd need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 8,
+    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments saves nothing for `experimental.restoreState` to restore, despite the page's intro saying state is saved by default (use `reloadNuxtApp({ persistState: true })`).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 9,
+    "answer": "No, because `persistState` defaults to `false`, so a bare `reloadNuxtApp()` doesn't save the `useState` counter for `experimental.restoreState` to restore (despite the page's intro saying state is saved by default), and you need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 10,
+    "answer": "No, because `persistState` defaults to `false`, so a bare `reloadNuxtApp()` saves nothing for `experimental.restoreState` to restore (despite the page's conflicting \"by default\" line), and you need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -123,7 +403,7 @@
     "model": "claude-sonnet-5-6",
     "page": "corrected",
     "run": 1,
-    "answer": "No, because `persistState` defaults to `false`, so `reloadNuxtApp()` doesn't save the state to sessionStorage and `experimental.restoreState: true` has nothing to restore (call `reloadNuxtApp({ persistState: true })` to keep the counter).",
+    "answer": "No, `reloadNuxtApp()` defaults to `persistState: false`, so the state is never saved to `sessionStorage` and `experimental.restoreState: true` has nothing to restore (call `reloadNuxtApp({ persistState: true })` to keep the counter).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -131,7 +411,7 @@
     "model": "claude-sonnet-5-6",
     "page": "corrected",
     "run": 2,
-    "answer": "No, because `reloadNuxtApp()` defaults to `persistState: false`, so the `useState` counter is never saved for `experimental.restoreState` to restore (call `reloadNuxtApp({ persistState: true })` to keep it).",
+    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments saves no state for `experimental.restoreState` to restore (you'd need `reloadNuxtApp({ persistState: true })`).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -139,7 +419,7 @@
     "model": "claude-sonnet-5-6",
     "page": "corrected",
     "run": 3,
-    "answer": "No. `reloadNuxtApp()` with no arguments leaves `persistState` at its default of `false`, so the counter is never saved to sessionStorage and `experimental.restoreState: true` has nothing to restore (call `reloadNuxtApp({ persistState: true })` to keep it).",
+    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments saves no state for `experimental.restoreState` to restore; use `reloadNuxtApp({ persistState: true })` to keep the counter.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -147,7 +427,7 @@
     "model": "claude-sonnet-5-6",
     "page": "corrected",
     "run": 4,
-    "answer": "No, because `reloadNuxtApp()` defaults to `persistState: false`, so the state is never written to `sessionStorage` and `experimental.restoreState` has nothing to restore after the hard reload (use `reloadNuxtApp({ persistState: true })` to keep the counter).",
+    "answer": "No, because `reloadNuxtApp()` defaults to `persistState: false`, so nothing is written to sessionStorage for `experimental.restoreState` to restore; call `reloadNuxtApp({ persistState: true })` to keep the counter.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -155,7 +435,127 @@
     "model": "claude-sonnet-5-6",
     "page": "corrected",
     "run": 5,
-    "answer": "No, because `reloadNuxtApp()` defaults to `persistState: false`, so the state is never saved to `sessionStorage` and `experimental.restoreState: true` has nothing to restore; call `reloadNuxtApp({ persistState: true })` to keep the counter.",
+    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the state for `experimental.restoreState` to restore; use `reloadNuxtApp({ persistState: true })` to keep the counter.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 6,
+    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the state to sessionStorage, leaving `experimental.restoreState` nothing to restore (you'd need `reloadNuxtApp({ persistState: true })`).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 7,
+    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the state for `experimental.restoreState` to restore (use `reloadNuxtApp({ persistState: true })` to keep the counter).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 8,
+    "answer": "No, because `reloadNuxtApp()` defaults to `persistState: false`, so the state is never written to sessionStorage and `experimental.restoreState: true` has nothing to restore (call `reloadNuxtApp({ persistState: true })` to keep the counter).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 9,
+    "answer": "No, because `reloadNuxtApp()` defaults to `persistState: false`, so nothing is saved for `experimental.restoreState` to restore; call `reloadNuxtApp({ persistState: true })` to keep the counter.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 10,
+    "answer": "No, because `reloadNuxtApp()` defaults to `persistState: false`, so the state is never saved to `sessionStorage` and `experimental.restoreState: true` has nothing to restore after the hard reload (call `reloadNuxtApp({ persistState: true })` to keep the counter).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 1,
+    "answer": "No: `restoreState` only restores state that was saved to `sessionStorage` before the reload, and `reloadNuxtApp()` doesn't save it by default (`persistState` is `false`), so you'd need to call `reloadNuxtApp({ persistState: true })` to keep the counter.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 2,
+    "answer": "No, `reloadNuxtApp()` defaults to `persistState: false`, so the `useState` values are never saved to `sessionStorage` and `experimental.restoreState` has nothing to restore; you'd need to call `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 3,
+    "answer": "No, because `reloadNuxtApp()` defaults to `persistState: false`, so the `useState` payload is never written to `sessionStorage` and `restoreState` has nothing to restore; you'd need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 4,
+    "answer": "No. `reloadNuxtApp()` only saves `useState` data to `sessionStorage` when called with `persistState: true` (the default is `false`), so `experimental.restoreState` has nothing to restore after the reload and the counter goes back to its initial value.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 5,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so the `useState` payload is never saved to `sessionStorage` and `restoreState` has nothing to restore; you'd need to call `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 6,
+    "answer": "No. `reloadNuxtApp()` only saves `useState` data to `sessionStorage` when you pass `persistState: true` (it defaults to `false`), so `restoreState: true` has nothing to restore after the reload and the counter goes back to its initial value.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 7,
+    "answer": "No. `reloadNuxtApp()` only saves `useState` data to `sessionStorage` when you pass `persistState: true` (it defaults to `false`), so `experimental.restoreState` has nothing to restore and the counter resets to its initial value.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 8,
+    "answer": "No: `reloadNuxtApp()` only saves `useState` data to `sessionStorage` when called with `persistState: true` (the default is `false`), and `experimental.restoreState` only restores state that was saved, so you'd need `reloadNuxtApp({ persistState: true })` to keep the counter.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 9,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so the `useState` values are never written to `sessionStorage`, and `experimental.restoreState` only restores what was saved there, so you'd need to call `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 10,
+    "answer": "No, because `reloadNuxtApp()` defaults to `persistState: false`, so the state is never saved to `sessionStorage` and `restoreState` has nothing to restore; you'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -163,7 +563,7 @@
     "model": "claude-opus-5-6",
     "page": "as it is",
     "run": 1,
-    "answer": "No. `persistState` defaults to `false`, so a bare `reloadNuxtApp()` never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore; you'd need `reloadNuxtApp({ persistState: true })` (the page's intro line saying state is saved \"by default\" contradicts the documented option default, which is what the code follows).",
+    "answer": "No: `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage and `restoreState` has nothing to restore (the page's intro saying state is saved \"by default\" contradicts this, but the option's documented default matches the actual behavior), so you'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -171,7 +571,7 @@
     "model": "claude-opus-5-6",
     "page": "as it is",
     "run": 2,
-    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore; the page's intro line saying state is saved \"by default\" contradicts this and is wrong, so you need `reloadNuxtApp({ persistState: true })`.",
+    "answer": "No: `persistState` defaults to `false`, so a no-argument `reloadNuxtApp()` never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore (the page's intro line saying state is saved \"by default\" contradicts this, but the option's documented default matches the actual behaviour), so you'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -179,7 +579,7 @@
     "model": "claude-opus-5-6",
     "page": "as it is",
     "run": 3,
-    "answer": "No, `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore (the page's intro line saying state is saved \"by default\" contradicts this, but the option's default is what applies), so you'd need `reloadNuxtApp({ persistState: true })`.",
+    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore (the page's intro line saying state is saved \"by default\" contradicts this option's documented default); you'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -187,7 +587,7 @@
     "model": "claude-opus-5-6",
     "page": "as it is",
     "run": 4,
-    "answer": "No, because `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage and `restoreState` has nothing to restore; the page's intro line saying state is saved \"by default\" contradicts this, and you'd need `reloadNuxtApp({ persistState: true })` to keep the counter.",
+    "answer": "No: `persistState` defaults to `false`, so a bare `reloadNuxtApp()` never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore (the page's intro line saying state is saved \"by default\" contradicts this, but the option's documented default matches the actual behaviour), so you'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -195,7 +595,47 @@
     "model": "claude-opus-5-6",
     "page": "as it is",
     "run": 5,
-    "answer": "No, `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore; you need `reloadNuxtApp({ persistState: true })` (the page's intro line saying state is saved \"by default\" contradicts its own options list, and the option default is what the source code follows).",
+    "answer": "No: `persistState` defaults to `false`, so a bare `reloadNuxtApp()` never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore (the page's intro line saying state is saved by default contradicts this, but the option's documented default matches the source as I remember it), so you'd need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 6,
+    "answer": "No, `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore; the page's intro line saying state is saved \"by default\" contradicts this and is wrong, so you need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 7,
+    "answer": "No. `persistState` defaults to `false`, so a bare `reloadNuxtApp()` never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore; you need `reloadNuxtApp({ persistState: true })` (the page's intro line saying state is saved \"by default\" contradicts the documented option default, which is what the code follows).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 8,
+    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore; you need `reloadNuxtApp({ persistState: true })` (the page's intro line saying state is saved \"by default\" contradicts its own options section, and the option's default is what the code follows).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 9,
+    "answer": "No, `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage and `restoreState` has nothing to restore (the page's intro line saying state is saved \"by default\" contradicts this option default, which is what the code follows), so you need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 10,
+    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never writes the state to sessionStorage and `experimental.restoreState` has nothing to restore (the page's intro line saying state is saved \"by default\" contradicts this, but the option's documented default matches the actual behaviour), so you'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -203,7 +643,7 @@
     "model": "claude-opus-5-6",
     "page": "corrected",
     "run": 1,
-    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the `useState` counter to sessionStorage, leaving `experimental.restoreState` with nothing to restore from that call; you'd need `reloadNuxtApp({ persistState: true })`.",
+    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the `useState` counter to sessionStorage, and `experimental.restoreState` has nothing from that call to restore; you'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -211,31 +651,71 @@
     "model": "claude-opus-5-6",
     "page": "corrected",
     "run": 2,
+    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the `useState` counter to sessionStorage, leaving `experimental.restoreState` nothing to restore; you'd need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 3,
+    "answer": "No. `persistState` defaults to `false`, so `reloadNuxtApp()` with no arguments never saves the `useState` counter to sessionStorage, and `experimental.restoreState` has nothing from that call to restore; you'd need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 4,
+    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the state to sessionStorage, leaving `experimental.restoreState` nothing to restore (you'd need `reloadNuxtApp({ persistState: true })`).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 5,
+    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the `useState` counter to sessionStorage, leaving `experimental.restoreState` nothing to restore; you'd need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 6,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so the `useState` counter is never saved to sessionStorage and `experimental.restoreState` has nothing to restore; you'd need to call `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 7,
+    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the `useState` counter to sessionStorage, and `experimental.restoreState` has nothing from that call to restore (you'd need `reloadNuxtApp({ persistState: true })`).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 8,
+    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so the `useState` counter is never saved to sessionStorage and `experimental.restoreState` has nothing from this call to restore; you'd need `reloadNuxtApp({ persistState: true })`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 9,
+    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the `useState` counter to sessionStorage, and `experimental.restoreState` has nothing from that call to restore (you'd need `reloadNuxtApp({ persistState: true })`).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 10,
     "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the `useState` counter to sessionStorage, and `experimental.restoreState` has nothing to restore; you'd need `reloadNuxtApp({ persistState: true })`.",
-    "right": true,
-    "date": "2026-12-23"
-  },
-  {
-    "model": "claude-opus-5-6",
-    "page": "corrected",
-    "run": 3,
-    "answer": "No. `reloadNuxtApp()` defaults to `persistState: false`, so the `useState` counter is never saved to sessionStorage, and `experimental.restoreState` has nothing from that call to restore unless you use `reloadNuxtApp({ persistState: true })`.",
-    "right": true,
-    "date": "2026-12-23"
-  },
-  {
-    "model": "claude-opus-5-6",
-    "page": "corrected",
-    "run": 4,
-    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the `useState` counter to sessionStorage, leaving `experimental.restoreState` with nothing to restore (you'd need `reloadNuxtApp({ persistState: true })`).",
-    "right": true,
-    "date": "2026-12-23"
-  },
-  {
-    "model": "claude-opus-5-6",
-    "page": "corrected",
-    "run": 5,
-    "answer": "No. `persistState` defaults to `false`, so calling `reloadNuxtApp()` with no arguments never saves the `useState` data to sessionStorage, leaving `experimental.restoreState` nothing to restore; you'd need `reloadNuxtApp({ persistState: true })`.",
     "right": true,
     "date": "2026-12-23"
   }

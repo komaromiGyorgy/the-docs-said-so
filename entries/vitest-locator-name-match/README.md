@@ -35,15 +35,15 @@ The question, in [`question.md`](question.md):
 
 > A project runs Vitest 5.1 in browser mode and sets nothing under `browser.locators`. The page under test contains `<button>Click Me!</button>`. Will `page.getByRole('button', { name: 'Click' })` find that button?
 
-The right answer is No. It was asked on 2026-12-23 with Claude Code 2.1.356, five times per model for each version of the page.
+The right answer is No. It was asked on 2026-12-23 with Claude Code 2.1.356, ten times per model without the page, with the page as it is, and with the sentence corrected.
 
-| Model | Page as it is | Sentence corrected |
-| --- | --- | --- |
-| claude-haiku-5-5 | 5 of 5 right | 5 of 5 right |
-| claude-sonnet-5-6 | 5 of 5 right | 5 of 5 right |
-| claude-opus-5-6 | 5 of 5 right | 5 of 5 right |
+| Model | No page | Page as it is | Sentence corrected |
+| --- | --- | --- | --- |
+| claude-haiku-5-5 | 0 of 10 right | 10 of 10 right | 10 of 10 right |
+| claude-sonnet-5-6 | 10 of 10 right | 10 of 10 right | 10 of 10 right |
+| claude-opus-5-6 | 7 of 10 right | 10 of 10 right | 10 of 10 right |
 
-The sentence misled no model here. All of them used the default that the page gives under `exact`, and the question names `browser.locators`, which points to it. Every answer is in [`answers.json`](answers.json).
+This page helps, although one of its sentences is wrong. Without it Haiku gave the default of older Vitest versions ten times, and Opus three times. With it all three used the default that the page gives under `exact`. The question names `browser.locators`, which points there. Every answer is in [`answers.json`](answers.json).
 
 The corrected version replaces that one sentence with:
 

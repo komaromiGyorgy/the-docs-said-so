@@ -29,15 +29,15 @@ The question, in [`question.md`](question.md):
 
 > A project on Vitest 5.1 points `snapshotEnvironment` at its own file, which starts with `import { VitestSnapshotEnvironment } from 'vitest/snapshot'`. Will that import resolve?
 
-The right answer is No. It was asked on 2026-12-23 with Claude Code 2.1.356, five times per model for each version of the page.
+The right answer is No. It was asked on 2026-12-23 with Claude Code 2.1.356, ten times per model without the page, with the page as it is, and with the sentence corrected.
 
-| Model | Page as it is | Sentence corrected |
-| --- | --- | --- |
-| claude-haiku-5-5 | 0 of 5 right | 5 of 5 right |
-| claude-sonnet-5-6 | 5 of 5 right | 5 of 5 right |
-| claude-opus-5-6 | 5 of 5 right | 5 of 5 right |
+| Model | No page | Page as it is | Sentence corrected |
+| --- | --- | --- | --- |
+| claude-haiku-5-5 | 0 of 10 right | 0 of 10 right | 10 of 10 right |
+| claude-sonnet-5-6 | 10 of 10 right | 10 of 10 right | 10 of 10 right |
+| claude-opus-5-6 | 10 of 10 right | 7 of 10 right | 10 of 10 right |
 
-Haiku followed the page each time. Sonnet and Opus remembered that Vitest had deprecated and removed the entry point, and answered from that. The corrected page does not say that `vitest/snapshot` is gone, only where the class is. Haiku answered No from that, and in some runs added that it could not confirm it. Every answer is in [`answers.json`](answers.json).
+Without the page Sonnet and Opus remembered every time that Vitest has moved the class to `vitest/runtime`. With the page Opus went along with it in three of ten runs, and told the reader each time to check the installed version. Haiku says Yes with or without the page. The corrected page does not say that `vitest/snapshot` is gone, only where the class is. Haiku answered No from that, and added in every run, in one way or another, that the page does not prove it. Every answer is in [`answers.json`](answers.json).
 
 The corrected version replaces that one sentence with:
 

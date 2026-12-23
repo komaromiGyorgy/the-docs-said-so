@@ -1,7 +1,8 @@
 /**
- * Asks Claude Code the entry's question, with the page as it is and with the sentence corrected.
+ * Asks Claude Code the entry's question three ways: without the page, with the page as it is, and with
+ * the sentence corrected.
  *
- *   node scripts/ask.ts <entry> [--runs 5] [--models haiku,sonnet,opus]
+ *   node scripts/ask.ts <entry> [--runs 10] [--models haiku,sonnet,opus]
  *
  * Exit 0: every run answered. 1: a run failed. 2: nothing was asked.
  */
@@ -11,11 +12,12 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { correctedPage, entriesFolder, loadEntry, type Answer, type Entry, type Variant } from './entry.ts'
+import { correctedPage, entriesFolder, loadEntry, variants, type Answer, type Entry, type Variant } from './entry.ts'
 
-const usage = 'usage: node scripts/ask.ts <entry> [--runs 5] [--models haiku,sonnet,opus]'
+const usage = 'usage: node scripts/ask.ts <entry> [--runs 10] [--models haiku,sonnet,opus]'
 
-const systemPrompt = 'You are a coding agent. You are given a documentation page and then a question.'
+const withPage = 'You are a coding agent. You are given a documentation page and then a question.'
+const withoutPage = 'You are a coding agent. You are given a question.'
 
 type Reply = { model: string; answer: string } | { model?: undefined; failed: string }
 
@@ -23,7 +25,7 @@ function readArgs() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
-      runs: { type: 'string', default: '5' },
+      runs: { type: 'string', default: '10' },
       models: { type: 'string', default: 'haiku,sonnet,opus' },
     },
   })
@@ -44,7 +46,7 @@ function modelId(used: Record<string, { outputTokens?: number }>, asked: string)
   return ids.find((id) => id === asked) ?? ids.find((id) => id.split('-').includes(asked)) ?? busiest ?? asked
 }
 
-function claude(model: string, prompt: string, cwd: string): Promise<Reply> {
+function claude(model: string, systemPrompt: string, prompt: string, cwd: string): Promise<Reply> {
   const args = [
     '-p',
     '--model', model,
@@ -107,7 +109,11 @@ function judge(answer: string, startsWith: string): boolean {
 }
 
 async function ask(entry: Entry, runs: number, models: string[]): Promise<number> {
-  const pages: [Variant, string][] = [['as it is', entry.pageText], ['corrected', correctedPage(entry)]]
+  const pages: Record<Variant, string | null> = {
+    'no page': null,
+    'as it is': entry.pageText,
+    corrected: correctedPage(entry),
+  }
   const date = new Date().toISOString().slice(0, 10)
   const rows: (Answer & { asked: string })[] = []
   const ids = new Map<string, string>()
@@ -115,9 +121,12 @@ async function ask(entry: Entry, runs: number, models: string[]): Promise<number
 
   try {
     for (const asked of models) {
-      for (const [page, text] of pages) {
+      for (const page of variants) {
+        const text = pages[page]
         for (let run = 1; run <= runs; run++) {
-          const reply = await claude(asked, `${text}\n${entry.question}`, empty)
+          const reply = text === null
+            ? await claude(asked, withoutPage, entry.question, empty)
+            : await claude(asked, withPage, `${text}\n${entry.question}`, empty)
           const row = { asked, model: asked, page, run, date }
           if (reply.model === undefined) {
             rows.push({ ...row, answer: null, right: null })
@@ -150,11 +159,11 @@ async function ask(entry: Entry, runs: number, models: string[]): Promise<number
 
   console.log('')
   for (const model of new Set(fresh.map((row) => row.model))) {
-    for (const [page] of pages) {
+    for (const page of variants) {
       const of = fresh.filter((row) => row.model === model && row.page === page)
       const failed = of.filter((row) => row.right === null).length
       const right = of.filter((row) => row.right === true).length
-      console.log(`${model}, page ${page}: ${right} of ${of.length - failed} right${failed ? `, ${failed} failed` : ''}`)
+      console.log(`${model}, ${page === 'no page' ? page : `page ${page}`}: ${right} of ${of.length - failed} right${failed ? `, ${failed} failed` : ''}`)
     }
   }
   return fresh.some((row) => row.right === null) ? 1 : 0

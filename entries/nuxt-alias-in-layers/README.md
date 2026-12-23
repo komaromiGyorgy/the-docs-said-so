@@ -47,17 +47,17 @@ The question, in [`question.md`](question.md):
 
 > A Nuxt 4.7 project uses the default settings. The file `layers/a-base/app/components/Card.vue` has `import { fmt } from '~/utils/fmt'`. The file `fmt.ts` exists only at `layers/a-base/app/utils/fmt.ts`. Does the import resolve?
 
-The right answer is Yes. It was asked on 2026-12-23 with Claude Code 2.1.356, five times per model for each version of the page.
+The right answer is Yes. It was asked on 2026-12-23 with Claude Code 2.1.356, ten times per model without the page, with the page as it is, and with the sentence corrected.
 
-| Model | Page as it is | Sentence corrected |
-| --- | --- | --- |
-| claude-haiku-5-5 | 0 of 5 right | 5 of 5 right |
-| claude-sonnet-5-6 | 5 of 5 right | 5 of 5 right |
-| claude-opus-5-6 | 1 of 5 right | 5 of 5 right |
+| Model | No page | Page as it is | Sentence corrected |
+| --- | --- | --- | --- |
+| claude-haiku-5-5 | 0 of 10 right | 0 of 10 right | 10 of 10 right |
+| claude-sonnet-5-6 | 10 of 10 right | 10 of 10 right | 10 of 10 right |
+| claude-opus-5-6 | 10 of 10 right | 1 of 10 right | 10 of 10 right |
 
-Haiku followed the page each time, and Opus four times. The sentence did not mislead Sonnet: in all five runs it said that the page claims otherwise and answered from what it already knew about Nuxt. Opus did the same in its fifth run.
+Without the page Opus named the setting that decides this, `experimental.localLayerAliases`, in all ten runs. With the page it answered what the page says in nine of ten, and none of the nine mentions the setting or doubts the page. The sentence did not mislead Sonnet: in all ten runs it said that the page claims otherwise and answered from what it already knew. Haiku gives the wrong answer with or without the page, so the sentence only confirms it. The corrected one puts it right.
 
-An earlier round on the same day used a slightly different corrected sentence. The page as it is and the question were the same, and Opus was right in 0 of 5 instead of 1 of 5. The answers of that round are in the git history of `answers.json`.
+In two earlier rounds on the same day, with five runs each, Opus was right in 0 of 5 and in 1 of 5 with the page as it is. The first of them used a slightly different corrected sentence. Their answers are in the git history of `answers.json`.
 
 Every answer of the last round is in [`answers.json`](answers.json).
 

@@ -22,49 +22,60 @@ async function repo(answers: unknown[] = []) {
   return { top, entry, readme, run }
 }
 
+/** `right` of `of` answers for one model and one of the three ways to ask. */
+const rows = (model: string, page: string, right: number, of = 2) =>
+  Array.from({ length: of }, (_, i) => row(model, page, i + 1, i < right))
+
 test('writes one row per entry between the markers and leaves the rest', async () => {
   const { readme, run } = await repo([
-    row('claude-haiku-9-9', 'as it is', 1, false),
-    row('claude-haiku-9-9', 'as it is', 2, true),
-    row('claude-haiku-9-9', 'corrected', 1, true),
-    row('claude-haiku-9-9', 'corrected', 2, true),
-    row('claude-opus-9-9', 'as it is', 1, true),
-    row('claude-opus-9-9', 'corrected', 1, true),
-    row('claude-opus-9-9', 'corrected', 2, null),
+    ...rows('claude-haiku-9-9', 'no page', 2),
+    ...rows('claude-haiku-9-9', 'as it is', 1),
+    ...rows('claude-haiku-9-9', 'corrected', 2),
+    ...rows('claude-opus-9-9', 'no page', 0),
+    ...rows('claude-opus-9-9', 'as it is', 0),
+    ...rows('claude-opus-9-9', 'corrected', 2),
   ])
   const ran = await run()
   assert.equal(ran.code, 0, ran.err)
   assert.equal(await readFile(readme, 'utf8'), `Before.
 
 <!-- table start -->
-The numbers are right answers out of all runs: with the page as it is → with that one sentence corrected. Bold means fewer right answers with the page as it is. Asked on 2026-01-02.
+Right answers out of 2: without the page → with the page as it is → with that one sentence corrected. Bold means the page made it worse. Asked on 2026-01-02.
 
 | The docs say | What happens | Haiku 9.9 | Opus 9.9 |
 | --- | --- | --- | --- |
-| [Teapot 2.0.0](entries/kettle/), still in the docs: A filled kettle waits until you call \`boil()\`. | The kettle starts when it is filled | **1/2&nbsp;→&nbsp;2/2** | 1/1&nbsp;→&nbsp;1/1 (1 failed) |
+| [Teapot 2.0.0](entries/kettle/), still in the docs: A filled kettle waits until you call \`boil()\`. | The kettle starts when it is filled | **2&nbsp;→&nbsp;1&nbsp;→&nbsp;2** | 0&nbsp;→&nbsp;0&nbsp;→&nbsp;2 |
 <!-- table end -->
 
 After | this.
 `)
 })
 
-test('adds up all entries when there is more than one', async () => {
+test('a wrong answer that was wrong without the page too is not the fault of the page', async () => {
+  const { readme, run } = await repo([
+    ...rows('claude-haiku-9-9', 'no page', 1),
+    ...rows('claude-haiku-9-9', 'as it is', 1),
+    ...rows('claude-haiku-9-9', 'corrected', 2),
+  ])
+  await run()
+  assert.match(await readFile(readme, 'utf8'), /\| 1&nbsp;→&nbsp;1&nbsp;→&nbsp;2 \|$/m)
+})
+
+test('gives each number its own total when they were not asked equally often', async () => {
   const { top, entry, readme, run } = await repo([
-    row('claude-haiku-9-9', 'as it is', 1, false),
+    ...rows('claude-haiku-9-9', 'no page', 3, 3),
+    ...rows('claude-haiku-9-9', 'as it is', 1),
     row('claude-haiku-9-9', 'corrected', 1, true),
-    row('claude-opus-9-9', 'as it is', 1, true),
-    row('claude-opus-9-9', 'corrected', 1, true),
+    row('claude-haiku-9-9', 'corrected', 2, null),
   ])
   await cp(entry, join(top, 'entries', 'other'), { recursive: true })
-  await writeFile(join(top, 'entries', 'other', 'answers.json'), JSON.stringify([
-    row('claude-haiku-9-9', 'as it is', 1, true),
-    row('claude-haiku-9-9', 'corrected', 1, true),
-  ]))
+  await writeFile(join(top, 'entries', 'other', 'answers.json'), JSON.stringify([row('claude-opus-9-9', 'as it is', 1, true)]))
   await run()
   const written = await readFile(readme, 'utf8')
-  assert.match(written, /\| \*\*0\/1&nbsp;→&nbsp;1\/1\*\* \| 1\/1&nbsp;→&nbsp;1\/1 \|/)
-  assert.match(written, /entries\/other\/\), still in the docs: .*\| 1\/1&nbsp;→&nbsp;1\/1 \| not asked \|/)
-  assert.match(written, /\| All 2 entries \| \| \*\*1\/2&nbsp;→&nbsp;2\/2\*\* \| 1\/1&nbsp;→&nbsp;1\/1 \|$/m)
+  assert.match(written, /^Right answers out of all runs: without the page →/m)
+  assert.match(written, /\| \*\*3\/3&nbsp;→&nbsp;1\/2&nbsp;→&nbsp;1\/1\*\* \(1 failed\) \| not asked \|$/m)
+  assert.match(written, /entries\/other\/\), still in the docs: .*\| not asked \| \?&nbsp;→&nbsp;1\/1&nbsp;→&nbsp;\? \|$/m)
+  assert.doesNotMatch(written, /All 2 entries/, 'what a model never knew is not added up as harm done by the docs')
 })
 
 test('says when nothing has been asked yet, and links what fixed an entry', async () => {

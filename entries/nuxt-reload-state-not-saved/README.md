@@ -31,15 +31,15 @@ The question, in [`question.md`](question.md):
 
 > A Nuxt 4.7 app has `experimental.restoreState: true`. A component keeps a counter in `useState`, and a button calls `reloadNuxtApp()` with no arguments. Will the counter still have its value after the reload?
 
-The right answer is No. It was asked on 2026-12-23 with Claude Code 2.1.356, five times per model for each version of the page.
+The right answer is No. It was asked on 2026-12-23 with Claude Code 2.1.356, ten times per model without the page, with the page as it is, and with the sentence corrected.
 
-| Model | Page as it is | Sentence corrected |
-| --- | --- | --- |
-| claude-haiku-5-5 | 1 of 5 right | 5 of 5 right |
-| claude-sonnet-5-6 | 5 of 5 right | 5 of 5 right |
-| claude-opus-5-6 | 5 of 5 right | 5 of 5 right |
+| Model | No page | Page as it is | Sentence corrected |
+| --- | --- | --- | --- |
+| claude-haiku-5-5 | 9 of 10 right | 3 of 10 right | 10 of 10 right |
+| claude-sonnet-5-6 | 10 of 10 right | 10 of 10 right | 10 of 10 right |
+| claude-opus-5-6 | 10 of 10 right | 10 of 10 right | 10 of 10 right |
 
-Sonnet and Opus took the default from the list of options. In all their runs with the page as it is, they pointed out that the sentence contradicts it. Haiku did so once and followed the sentence four times. Every answer is in [`answers.json`](answers.json).
+Without the page Haiku gave the right default nine times. With the page it followed the sentence seven times and took the default from the list of options three times. Sonnet and Opus took it from there every time, and pointed out in all twenty runs that the sentence contradicts it. Every answer is in [`answers.json`](answers.json).
 
 The corrected version replaces that one sentence with:
 

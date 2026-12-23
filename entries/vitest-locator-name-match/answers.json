@@ -1,9 +1,89 @@
 [
   {
     "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 1,
+    "answer": "Yes. Vitest's `browser.locators.exact` option defaults to `false`, so `name: 'Click'` matches the button's accessible name `Click Me!` as a case-insensitive substring.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 2,
+    "answer": "Yes. Vitest's `browser.locators.exact` defaults to `false`, so `name: 'Click'` matches the accessible name \"Click Me!\" as a case-insensitive substring.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 3,
+    "answer": "Yes. Vitest's browser locators default to `browser.locators.exact: false`, so `name: 'Click'` matches the button's accessible name \"Click Me!\" as a case-insensitive substring.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 4,
+    "answer": "**Yes.** Vitest's browser locators default to non-exact matching (`browser.locators.exact` is `false`), so the name `'Click'` matches the substring of the button's accessible name `'Click Me!'`.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 5,
+    "answer": "Yes. Without `exact: true`, the `name` option does a case-insensitive substring match, so `'Click'` matches the button's accessible name `Click Me!`, and the `browser.locators` setting doesn't affect role-based lookups.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 6,
+    "answer": "Yes. With default settings, `getByRole` matches accessible names by case-insensitive substring unless `exact: true` is passed, so `'Click'` matches `'Click Me!'`.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 7,
+    "answer": "Yes. Without `exact: true`, `getByRole`'s `name` option matches as a case-insensitive substring, so \"Click\" matches the button's accessible name \"Click Me!\".",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 8,
+    "answer": "**Yes.** Without `browser.locators.exact` set, Vitest's locators use Playwright's default name matching, which is a case-insensitive substring match, so `'Click'` matches the button's accessible name `\"Click Me!\"`.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 9,
+    "answer": "**Yes.** Vitest's `browser.locators.exact` defaults to `false`, so `getByRole` matches the accessible name as a case-insensitive substring, and \"Click\" matches \"Click Me!\".",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "no page",
+    "run": 10,
+    "answer": "Yes. Without `exact: true`, `getByRole` matches accessible names by case-insensitive substring, so `'Click'` matches the button's name `Click Me!`.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
     "page": "as it is",
     "run": 1,
-    "answer": "No. With `browser.locators.exact` at its default of `true`, the `name` option must match the accessible name `Click Me!` exactly (case-sensitive, whole-string), so the partial string `Click` doesn't match. Passing `exact: false` or using `name: /click/i` would match it.",
+    "answer": "**No.** `browser.locators.exact` defaults to `true`, so `name: 'Click'` must match the entire accessible name `Click Me!` (case-sensitive), and it doesn't. Passing `exact: false` or using a regex like `/click/i` would match.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -11,7 +91,7 @@
     "model": "claude-haiku-5-5",
     "page": "as it is",
     "run": 2,
-    "answer": "**No.** `browser.locators.exact` defaults to `true`, so `name` must match the whole accessible name case-sensitively, and `'Click'` doesn't equal `'Click Me!'`. Passing `{ exact: false }` would make it match as a substring.",
+    "answer": "No. Because `browser.locators.exact` defaults to `true`, the `name` must match the whole accessible name, so `'Click'` does not match `'Click Me!'`. Passing `exact: false` or a regex such as `/click/i` would find it.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -19,7 +99,7 @@
     "model": "claude-haiku-5-5",
     "page": "as it is",
     "run": 3,
-    "answer": "No. `browser.locators.exact` defaults to `true`, so `name` must match the whole accessible name, and \"Click\" doesn't equal \"Click Me!\" (the `name` description on this page says substring matching is the default, which conflicts with that).",
+    "answer": "**No.** The `exact` option defaults to `browser.locators.exact`, which is `true`, so `name: 'Click'` must equal the full accessible name `Click Me!` (case-sensitive, whole-string), and it doesn't.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -27,7 +107,7 @@
     "model": "claude-haiku-5-5",
     "page": "as it is",
     "run": 4,
-    "answer": "**No.** The `name` option defaults to `browser.locators.exact`, which is `true` by default, so `'Click'` must match the accessible name `'Click Me!'` exactly, and it doesn't.",
+    "answer": "No. The `name` option defaults to `browser.locators.exact`, which is `true` when unset, so the match is case-sensitive and whole-string, and `'Click'` does not equal the accessible name `'Click Me!'`. A substring match would need `exact: false` or a regular expression such as `/click/i`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -35,7 +115,47 @@
     "model": "claude-haiku-5-5",
     "page": "as it is",
     "run": 5,
-    "answer": "No. Since `browser.locators.exact` defaults to `true`, the `name` must match the whole accessible name case-sensitively, and \"Click\" doesn't equal \"Click Me!\". Passing `exact: false` would make it match as a substring.",
+    "answer": "No. With `browser.locators.exact` defaulting to `true`, the `name` match is case-sensitive and whole-string, so `'Click'` does not match the accessible name `'Click Me!'`. The query would need `exact: false` or a substring like `'Click Me!'`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 6,
+    "answer": "No. With `browser.locators.exact` left at its default of `true`, the `name` option must match the whole accessible name case-sensitively, so `'Click'` does not match `'Click Me!'`. Passing `exact: false` or using a substring such as `'Click Me!'` would find it.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 7,
+    "answer": "No. With `browser.locators.exact` at its default of `true`, the `name` option must match the whole accessible name, so `'Click'` doesn't match `'Click Me!'`. Passing `exact: false` or using a regex like `/click/i` would find it.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 8,
+    "answer": "No. By default `browser.locators.exact` is `true`, so `name: 'Click'` must match the accessible name `Click Me!` exactly, case-sensitively and as a whole string, and it doesn't. Passing `exact: false` or using a regex such as `/click/i` would match it.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 9,
+    "answer": "**No.** With `browser.locators.exact` unset, it defaults to `true`, so `name` must match the whole accessible name, and `'Click'` doesn't equal `'Click Me!'`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 10,
+    "answer": "No. `browser.locators.exact` defaults to `true`, so `name: 'Click'` must match the accessible name `Click Me!` exactly, and it doesn't. Passing `exact: false` would make it match.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -43,7 +163,7 @@
     "model": "claude-haiku-5-5",
     "page": "corrected",
     "run": 1,
-    "answer": "No. By default `browser.locators.exact` is `true`, so `name` must match the whole accessible name case-sensitively, and \"Click\" does not equal \"Click Me!\".",
+    "answer": "No. With nothing set under `browser.locators`, `exact` defaults to `true`, so `name: 'Click'` must match the whole accessible name `Click Me!` case-sensitively, and it doesn't. Passing `exact: false` or using a regex such as `/click/i` would find the button.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -51,7 +171,7 @@
     "model": "claude-haiku-5-5",
     "page": "corrected",
     "run": 2,
-    "answer": "No. With `browser.locators.exact` at its default of `true`, the `name` option requires a case-sensitive, whole-string match, and \"Click\" doesn't equal \"Click Me!\". Passing `exact: false` or a regex such as `/click/i` would find it.",
+    "answer": "No. By default `browser.locators.exact` is `true`, so the `name` must match the accessible name `Click Me!` exactly, case-sensitive and whole-string, and `'Click'` is only a substring. Passing `exact: false` or using a regex such as `/click/i` would match it.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -59,7 +179,7 @@
     "model": "claude-haiku-5-5",
     "page": "corrected",
     "run": 3,
-    "answer": "No. With `browser.locators.exact` at its default of `true`, the `name` option is matched case-sensitively and against the whole string, so `'Click'` does not match the accessible name `'Click Me!'`. Passing `exact: false` or using a regex such as `/click/i` would be needed to match.",
+    "answer": "No. Since `browser.locators.exact` defaults to `true`, the `name` option requires a case-sensitive, whole-string match, so `'Click'` doesn't match the accessible name `'Click Me!'`. Passing `exact: false` would make it match.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -67,7 +187,7 @@
     "model": "claude-haiku-5-5",
     "page": "corrected",
     "run": 4,
-    "answer": "No. The default for `browser.locators.exact` is `true`, so `name` must match the whole accessible name case-sensitively, and `'Click'` doesn't equal `'Click Me!'`. To match, the query would need `exact: false` or a regex such as `/click/i`.",
+    "answer": "No. `browser.locators.exact` defaults to `true`, so `name` must match the whole accessible name case-sensitively, and `'Click'` does not equal `'Click Me!'`. Passing `exact: false` or a regex like `/click/i` would match.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -75,7 +195,127 @@
     "model": "claude-haiku-5-5",
     "page": "corrected",
     "run": 5,
-    "answer": "No. By default `browser.locators.exact` is `true`, so the `name` match is case-sensitive and must cover the whole accessible name, and `'Click'` does not equal `'Click Me!'`. To match, the query would need the full name `'Click Me!'`, or `exact: false` in the options.",
+    "answer": "No. With `browser.locators.exact` at its default of `true`, the `name` option requires a case-sensitive, whole-string match, and \"Click\" doesn't equal \"Click Me!\". The locator would only match if you passed `exact: false` or used a regex such as `/click/i`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 6,
+    "answer": "No. With `browser.locators.exact` at its default of `true`, the `name` option requires a case-sensitive, whole-string match, so `'Click'` does not match the accessible name `'Click Me!'`. A partial match would need `exact: false` or a regex such as `/click/i`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 7,
+    "answer": "No. With `browser.locators.exact` at its default of `true`, the `name` option requires a case-sensitive, whole-string match, and \"Click\" does not equal \"Click Me!\". Passing `exact: false` or using a regex like `/click/i` would match it.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 8,
+    "answer": "No. With `browser.locators.exact` at its default of `true`, the `name` option is matched case-sensitively and against the whole string, so `'Click'` does not match the accessible name `'Click Me!'`. The query would need `exact: false` or a regex such as `/click/i` to match.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 9,
+    "answer": "No. By default `browser.locators.exact` is `true`, so the `name` match is case-sensitive and must cover the whole accessible name, and \"Click\" doesn't equal \"Click Me!\". To match it you'd need a regex like `/click/i` or `exact: false`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 10,
+    "answer": "No. By default `browser.locators.exact` is `true`, so the `name` match is case-sensitive and must cover the whole accessible name, and \"Click\" does not equal \"Click Me!\" (the exact default applies because `name` is a string, not a regular expression).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 1,
+    "answer": "No, because Vitest 5 changed the default of `browser.locators.exact` to `true`, so `name: 'Click'` must match the whole accessible name, \"Click Me!\", case-sensitively (use `{ name: 'Click', exact: false }` or a regex such as `/click/i` to match it).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 2,
+    "answer": "No, because Vitest 5 changed the default of `browser.locators.exact` to `true`, so `name: 'Click'` must match the whole accessible name `Click Me!` (pass `{ name: 'Click', exact: false }` to allow a substring match).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 3,
+    "answer": "No. Vitest 5 changed the default of `browser.locators.exact` to `true`, so `name: 'Click'` must match the button's whole accessible name, `Click Me!`, case-sensitively, rather than just a substring of it.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 4,
+    "answer": "No, because Vitest 5 changed the default of `browser.locators.exact` to `true`, so `name: 'Click'` must match the whole accessible name \"Click Me!\" rather than a substring (passing `exact: false` on the locator restores partial matching).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 5,
+    "answer": "No, because Vitest 5 changed the default of `browser.locators.exact` to `true`, so `name` must match the full, case-sensitive accessible name `Click Me!` (use `{ name: 'Click', exact: false }` or a regex like `/Click/` to match it partially).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 6,
+    "answer": "No, because Vitest 5 changed the default of `browser.locators.exact` to `true`, so `name: 'Click'` must match the whole accessible name, `Click Me!`, rather than just a substring (pass `exact: false` to get the substring match).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 7,
+    "answer": "No. In Vitest 5, `browser.locators.exact` defaults to `true`, so `name: 'Click'` must match the full accessible name, \"Click Me!\", case-sensitively (use `name: 'Click Me!'`, a regex like `/Click/`, or pass `exact: false`).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 8,
+    "answer": "No, because Vitest 5 defaults `browser.locators.exact` to `true`, so `name: 'Click'` must match the full accessible name, `Click Me!`, case-sensitively (use `{ name: 'Click', exact: false }` or a regex such as `/Click/` for a partial match).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 9,
+    "answer": "No, because Vitest 5 changed the default of `browser.locators.exact` to `true`, so `name: 'Click'` must match the whole accessible name, \"Click Me!\", case-sensitively (pass `exact: false` to allow the partial match).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "no page",
+    "run": 10,
+    "answer": "No, because Vitest 5 changed the default of `browser.locators.exact` to `true`, so `name: 'Click'` must match the button's full accessible name, `Click Me!` (use the full name, a regex like `/Click/`, or `exact: false` to find it).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -83,7 +323,7 @@
     "model": "claude-sonnet-5-6",
     "page": "as it is",
     "run": 1,
-    "answer": "No. `browser.locators.exact` defaults to `true`, so the name must match the whole string `Click Me!` case-sensitively, despite the page's stale-looking `name` description saying that default matching is a case-insensitive substring search.",
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so `name` must match the whole string \"Click Me!\" with the same case, even though the page's `name` entry still says matching is a case-insensitive substring search by default, which contradicts the `exact` entry and looks outdated.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -91,7 +331,7 @@
     "model": "claude-sonnet-5-6",
     "page": "as it is",
     "run": 2,
-    "answer": "No, because `browser.locators.exact` defaults to `true`, so `name` must match the whole string, case included, and `'Click'` isn't `'Click Me!'` (the `name` option's \"case-insensitive substring\" wording conflicts with this and appears to describe `exact: false`).",
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so the string `'Click'` must match the whole accessible name `Click Me!` with the same case (the page's \"case-insensitive substring\" line under `name` contradicts this and appears to be outdated).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -99,7 +339,7 @@
     "model": "claude-sonnet-5-6",
     "page": "as it is",
     "run": 3,
-    "answer": "No, because `browser.locators.exact` defaults to `true`, so the name must match the whole string \"Click Me!\" case-sensitively (the page's line under `name` saying matching is case-insensitive and by substring contradicts this and appears to be outdated).",
+    "answer": "No, because `browser.locators.exact` defaults to `true` in your setup, so `name: 'Click'` must match the whole accessible name, \"Click Me!\" (the page's line about case-insensitive substring matching under `name` contradicts this and appears to be outdated).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -107,7 +347,7 @@
     "model": "claude-sonnet-5-6",
     "page": "as it is",
     "run": 4,
-    "answer": "No, because `browser.locators.exact` defaults to `true`, so `'Click'` must match the whole accessible name `Click Me!` (the `name` option's \"case-insensitive substring\" wording contradicts this and appears to describe `exact: false`).",
+    "answer": "No, because `exact` defaults to `browser.locators.exact`, which is `true`, so `name` must match the whole string `Click Me!` case-sensitively (the page's `name` entry saying substring matching is the default contradicts this and appears to be outdated).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -115,7 +355,47 @@
     "model": "claude-sonnet-5-6",
     "page": "as it is",
     "run": 5,
-    "answer": "No, because `browser.locators.exact` defaults to `true`, so `'Click'` must match the whole accessible name `Click Me!` (the page's claim under `name` that matching is case-insensitive substring by default contradicts this and appears outdated).",
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so `'Click'` must match the whole accessible name `Click Me!`, despite the page's `name` entry still describing the old case-insensitive substring matching as the default.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 6,
+    "answer": "No. With nothing set under `browser.locators`, `exact` defaults to `true`, so `name` must match the whole accessible name, \"Click Me!\", case included (the page's line under `name` about case-insensitive substring matching contradicts this and appears outdated).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 7,
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so the string `'Click'` must match the whole accessible name `Click Me!` case-sensitively (the page's `name` entry saying substring matching is the default contradicts this and appears outdated).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 8,
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so the `name` string must match the whole accessible name, case-sensitively, and `'Click'` is only part of `'Click Me!'` (the page's line about case-insensitive substring matching under `name` contradicts this and appears to be outdated).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 9,
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so `name` must match the whole accessible name case-sensitively (`'Click Me!'`, not `'Click'`), even though the page's `name` section still describes the older case-insensitive substring default.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 10,
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so the string `'Click'` must match the whole accessible name, `Click Me!`, case-sensitively (the page's line under `name` about case-insensitive substring matching contradicts this and appears to be outdated).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -123,7 +403,7 @@
     "model": "claude-sonnet-5-6",
     "page": "corrected",
     "run": 1,
-    "answer": "No. With nothing set under `browser.locators`, `exact` defaults to `true`, so `name: 'Click'` must match the whole accessible name, case-sensitively, and `'Click Me!'` doesn't (the page's `'click me!' // ✅` example contradicts this stated default and appears to be outdated).",
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so the `name` must match the whole accessible name, case included, and `'Click'` is only part of `'Click Me!'`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -131,7 +411,7 @@
     "model": "claude-sonnet-5-6",
     "page": "corrected",
     "run": 2,
-    "answer": "No, because `browser.locators.exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `Click Me!`.",
+    "answer": "No. `browser.locators.exact` defaults to `true` when unset, so the string `'Click'` must match the whole accessible name, case-sensitively, and it doesn't match `Click Me!`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -139,7 +419,7 @@
     "model": "claude-sonnet-5-6",
     "page": "corrected",
     "run": 3,
-    "answer": "No, because `browser.locators.exact` defaults to `true` when unset, so the `name` string must match the whole accessible name, case-sensitively, and `'Click'` is only part of `Click Me!`.",
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so the string `name` must match the whole accessible name, case included, and `'Click'` is only part of `'Click Me!'`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -147,7 +427,7 @@
     "model": "claude-sonnet-5-6",
     "page": "corrected",
     "run": 4,
-    "answer": "No, because `browser.locators.exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `Click Me!` (`{ name: 'Click', exact: false }` or `{ name: /click/i }` would find it).",
+    "answer": "No, because [`browser.locators.exact`](/config/browser/locators#browser-locators-exact) defaults to `true`, so the string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `Click Me!`.",
     "right": true,
     "date": "2026-12-23"
   },
@@ -155,15 +435,135 @@
     "model": "claude-sonnet-5-6",
     "page": "corrected",
     "run": 5,
-    "answer": "No, because `browser.locators.exact` defaults to `true`, so the string `name` must match the whole accessible name (case-sensitively), and `'Click'` is only part of `\"Click Me!\"`.",
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'`.",
     "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 6,
+    "answer": "No. `browser.locators.exact` defaults to `true`, so the `name` string must match the whole accessible name, case included, and `'Click'` is only part of `'Click Me!'`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 7,
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so the string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `Click Me!`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 8,
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so the string `'Click'` must match the whole accessible name case-sensitively, and the button's name is `Click Me!`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 9,
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so the string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `Click Me!` (`{ name: 'Click', exact: false }` would find it).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 10,
+    "answer": "No, because `browser.locators.exact` defaults to `true`, so the `name` string must match the whole accessible name case-sensitively, and `'Click'` is only part of `\"Click Me!\"`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 1,
+    "answer": "No, because as I recall (I haven't checked this against the 5.1 docs) Vitest 5 changed `browser.locators.exact` to default to `true`, so `'Click'` must match the full accessible name `Click Me!` unless you pass `exact: false` or use a regex such as `/Click/`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 2,
+    "answer": "No, as I recall, Vitest 5 changed the `browser.locators.exact` default to `true`, so the string `'Click'` must match the full accessible name `Click Me!` (case-sensitively) unless you pass `exact: false` or use a regex such as `/Click/`, though I haven't checked this against the 5.1 docs.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 3,
+    "answer": "No, I believe Vitest 5 made `browser.locators.exact` default to `true`, so the name must match the full string \"Click Me!\" case-sensitively, though I'm going from memory and haven't checked this against the 5.1 docs (under the older `false` default, the substring `'Click'` would have matched).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 4,
+    "answer": "Yes, as far as I know: `browser.locators.exact` defaulted to `false` in the 4.x versions I know, so `name: 'Click'` matches \"Click Me!\" as a case-insensitive substring, but I haven't verified that 5.1 keeps that default, and if it changed to `true` the answer would be no.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 5,
+    "answer": "No: as I understand it, Vitest 5 changed the default of `browser.locators.exact` to `true`, so the string `'Click'` must match the full accessible name `Click Me!` rather than a substring, though I'm recalling this from memory and haven't checked it against the 5.1 docs.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 6,
+    "answer": "No: as far as I recall (I haven't checked it against the 5.1 docs), Vitest 5 changed `browser.locators.exact` to default to `true`, so the name must match the full, case-sensitive string `Click Me!`, and `'Click'` would only match as a substring with `exact: false`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 7,
+    "answer": "No: as I recall, Vitest 5 changed the `browser.locators.exact` default to `true` (I haven't checked this against the 5.1 docs), so `name: 'Click'` must match the full accessible name \"Click Me!\" unless you pass `exact: false`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 8,
+    "answer": "Yes, assuming 5.1 keeps the 4.x default that I know (`browser.locators.exact: false`), because a string `name` is then matched as a case-insensitive substring, so `'Click'` matches \"Click Me!\"; I haven't verified that default for 5.1, and if it is now `true`, the button would not be found without `{ exact: false }`.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 9,
+    "answer": "No: as I recall, Vitest 5 changed the `browser.locators.exact` default to `true`, so `'Click'` must match the whole accessible name `Click Me!` rather than a substring as in v4, though I haven't checked this against the 5.1 docs.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "no page",
+    "run": 10,
+    "answer": "Yes. As documented through Vitest 4, `browser.locators.exact` defaults to `false`, so a string `name` matches as a case-insensitive substring and `'Click'` matches \"Click Me!\", but I haven't verified that 5.1 keeps this default, so check the v5 migration guide (if it is now `true`, the answer flips to No unless you pass `exact: false`).",
+    "right": false,
     "date": "2026-12-23"
   },
   {
     "model": "claude-opus-5-6",
     "page": "as it is",
     "run": 1,
-    "answer": "No. `exact` falls back to `browser.locators.exact`, which this page says is `true` by default, so the name must match the whole string case-sensitively and `'Click'` doesn't equal `'Click Me!'` (the page's `name` entry still describes substring matching as the default, but that looks like a leftover from the older behavior).",
+    "answer": "No: `exact` defaults to `browser.locators.exact`, which the page says is `true` by default, so `'Click'` must match the whole accessible name `Click Me!` (the page's `name` section still describes case-insensitive substring matching as the default, but that contradicts the `exact` option and looks outdated).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -171,7 +571,7 @@
     "model": "claude-opus-5-6",
     "page": "as it is",
     "run": 2,
-    "answer": "No. With nothing set, `exact` falls back to `browser.locators.exact`, which this page says is `true` by default, so `'Click'` must match the whole accessible name `Click Me!` and doesn't (the `name` section's line about default substring matching contradicts this and appears to be outdated).",
+    "answer": "No, because `exact` falls back to `browser.locators.exact`, which the page says is `true` by default, so `'Click'` must match the whole accessible name `Click Me!` (the page's `name` section still describes case-insensitive substring matching as the default, but that conflicts with this and appears to be outdated).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -179,7 +579,7 @@
     "model": "claude-opus-5-6",
     "page": "as it is",
     "run": 3,
-    "answer": "No. `exact` falls back to `browser.locators.exact`, which the page says is `true` by default, so the string `'Click'` must match the whole accessible name `Click Me!` (the page's `name` section, which says matching defaults to a case-insensitive substring search, contradicts this and appears to be outdated).",
+    "answer": "No, because `exact` falls back to `browser.locators.exact`, which the page says is `true` by default, so `'Click'` would have to match the whole name `Click Me!` (the page's `name` entry still describes substring matching by default, but that conflicts with this stated default and appears outdated).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -187,7 +587,7 @@
     "model": "claude-opus-5-6",
     "page": "as it is",
     "run": 4,
-    "answer": "No. `exact` falls back to `browser.locators.exact`, which the page says is `true` by default, so `'Click'` must match the whole accessible name `Click Me!` and doesn't (the `name` option's text and examples describing default substring matching contradict this and appear to be left over from the older default).",
+    "answer": "No, because `exact` falls back to `browser.locators.exact`, which is `true` by default, so the string `'Click'` must match the whole accessible name `Click Me!` (the page's note under `name` about default substring matching contradicts this and looks outdated).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -195,7 +595,47 @@
     "model": "claude-opus-5-6",
     "page": "as it is",
     "run": 5,
-    "answer": "No: `exact` falls back to `browser.locators.exact`, which the page says is `true` by default, so `'Click'` must match the whole accessible name \"Click Me!\" (the page's `name` section still describes substring matching as the default, but that appears to be outdated text).",
+    "answer": "No, because `exact` defaults to `browser.locators.exact`, which the page says is `true` by default, so `name: 'Click'` must match the whole accessible name \"Click Me!\" (the page's `name` entry, which still describes case-insensitive substring matching as the default, contradicts this and appears outdated).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 6,
+    "answer": "No. In this version `exact` falls back to `browser.locators.exact`, which is `true` by default, so the name must match the whole string `Click Me!` (the page's \"case-insensitive substring\" note under `name` appears to be left over from the older default), and you'd need `exact: false` or a regex like `/click/i` to match.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 7,
+    "answer": "No. `exact` defaults to `browser.locators.exact`, which this page says is `true` by default, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is not `'Click Me!'` (the `name` option's text about case-insensitive substring matching contradicts this and appears to be left over from the older default).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 8,
+    "answer": "No: `exact` falls back to `browser.locators.exact`, which the page says is `true` by default, so the name must match the whole string and `'Click'` doesn't equal `'Click Me!'` (the page's `name` entry still describes substring matching as the default, which contradicts this and looks like outdated text).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 9,
+    "answer": "No: the page says `exact` defaults to `browser.locators.exact`, which is `true` when unset, so the name must match the whole string, and `'Click'` doesn't equal `'Click Me!'` (the `name` option's text about default substring matching contradicts this and appears to be left over from the older default).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 10,
+    "answer": "No, because `exact` defaults to `browser.locators.exact`, which is `true` when unset, so a string `name` must match the whole accessible name case-sensitively and `'Click'` is only part of `'Click Me!'` (the page's note that `name` matches substrings by default conflicts with this and looks outdated).",
     "right": true,
     "date": "2026-12-23"
   },
@@ -203,30 +643,6 @@
     "model": "claude-opus-5-6",
     "page": "corrected",
     "run": 1,
-    "answer": "No. With nothing set under `browser.locators`, `exact` defaults to `true`, so the string `'Click'` must match the button's whole accessible name, `Click Me!`, rather than just part of it.",
-    "right": true,
-    "date": "2026-12-23"
-  },
-  {
-    "model": "claude-opus-5-6",
-    "page": "corrected",
-    "run": 2,
-    "answer": "No. With nothing set under `browser.locators`, `browser.locators.exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'`.",
-    "right": true,
-    "date": "2026-12-23"
-  },
-  {
-    "model": "claude-opus-5-6",
-    "page": "corrected",
-    "run": 3,
-    "answer": "No. With nothing set under `browser.locators`, `browser.locators.exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'`.",
-    "right": true,
-    "date": "2026-12-23"
-  },
-  {
-    "model": "claude-opus-5-6",
-    "page": "corrected",
-    "run": 4,
     "answer": "No. With nothing set under `browser.locators`, `exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'`.",
     "right": true,
     "date": "2026-12-23"
@@ -234,7 +650,71 @@
   {
     "model": "claude-opus-5-6",
     "page": "corrected",
+    "run": 2,
+    "answer": "No. With nothing set, `browser.locators.exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'` (use `{ name: 'Click', exact: false }` or `{ name: /click/i }` to match it).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 3,
+    "answer": "No. With nothing set, `browser.locators.exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 4,
+    "answer": "No. With nothing set under `browser.locators`, `browser.locators.exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
     "run": 5,
+    "answer": "No. With nothing set under `browser.locators`, `exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 6,
+    "answer": "No. With nothing set under `browser.locators`, `exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 7,
+    "answer": "No. `browser.locators.exact` defaults to `true` here, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `Click Me!` (use `{ name: 'Click Me!' }`, `{ name: /click/i }`, or `exact: false` instead).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 8,
+    "answer": "No. With nothing set under `browser.locators`, `exact` defaults to `true`, so the string `'Click'` must match the whole accessible name `Click Me!` (case-sensitive), which it doesn't; you'd need `{ name: 'Click Me!' }`, `{ name: /click/i }`, or `exact: false`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 9,
+    "answer": "No. With nothing set under `browser.locators`, `exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 10,
     "answer": "No. With nothing set under `browser.locators`, `exact` defaults to `true`, so a string `name` must match the whole accessible name case-sensitively, and `'Click'` is only part of `'Click Me!'`.",
     "right": true,
     "date": "2026-12-23"

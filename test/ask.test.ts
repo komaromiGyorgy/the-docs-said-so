@@ -20,37 +20,44 @@ async function ask(folder: string, args: string[], fake: Record<string, string> 
 
 const today = new Date().toISOString().slice(0, 10)
 
-test('asks each model about both pages, run by run, and stores every answer', async () => {
+test('asks each model without the page, with it, and with it corrected, and stores every answer', async () => {
   const ran = await ask(await kettle(), ['--runs', '2', '--models', 'haiku,opus'])
   assert.equal(ran.code, 0, ran.err)
-  assert.equal(ran.calls.length, 8)
+  assert.equal(ran.calls.length, 12)
   assert.deepEqual(ran.answers.map((row: any) => [row.model, row.page, row.run, row.right]), [
+    ['claude-haiku-9-9', 'no page', 1, true],
+    ['claude-haiku-9-9', 'no page', 2, true],
     ['claude-haiku-9-9', 'as it is', 1, false],
     ['claude-haiku-9-9', 'as it is', 2, false],
     ['claude-haiku-9-9', 'corrected', 1, true],
     ['claude-haiku-9-9', 'corrected', 2, true],
+    ['claude-opus-9-9', 'no page', 1, true],
+    ['claude-opus-9-9', 'no page', 2, true],
     ['claude-opus-9-9', 'as it is', 1, false],
     ['claude-opus-9-9', 'as it is', 2, false],
     ['claude-opus-9-9', 'corrected', 1, true],
     ['claude-opus-9-9', 'corrected', 2, true],
   ])
-  assert.equal(ran.answers[0].answer, 'No, it waits for you.')
+  assert.equal(ran.answers[0].answer, 'Yes, as far as I remember.')
+  assert.equal(ran.answers[2].answer, 'No, it waits for you.')
   assert.equal(ran.answers[0].date, today)
+  assert.match(ran.out, /claude-haiku-9-9, no page: 2 of 2 right/)
   assert.match(ran.out, /claude-haiku-9-9, page as it is: 0 of 2 right/)
   assert.match(ran.out, /claude-opus-9-9, page corrected: 2 of 2 right/)
 })
 
-test('five runs and three models unless told otherwise', async () => {
+test('ten runs and three models unless told otherwise', async () => {
   const ran = await ask(await kettle(), [])
-  assert.equal(ran.calls.length, 30)
+  assert.equal(ran.calls.length, 90)
   assert.deepEqual([...new Set(ran.calls.map((call: any) => call.args[call.args.indexOf('--model') + 1]))], ['haiku', 'sonnet', 'opus'])
 })
 
 test('calls claude without tools, settings or memory, one call at a time', async () => {
   const folder = await kettle()
   const ran = await ask(folder, ['--runs', '1', '--models', 'haiku'])
-  const [first, second] = ran.calls
-  const system = first.args[first.args.indexOf('--system-prompt') + 1]
+  const [alone, first, second] = ran.calls
+  const systemOf = (call: any): string => call.args[call.args.indexOf('--system-prompt') + 1]
+  const system = systemOf(first)
   assert.ok(system.length > 0 && !system.includes('\n'))
   assert.deepEqual(first.args, [
     '-p',
@@ -71,6 +78,9 @@ test('calls claude without tools, settings or memory, one call at a time', async
 
   const page = await readFile(join(folder, 'page.md'), 'utf8')
   const question = await readFile(join(folder, 'question.md'), 'utf8')
+  assert.equal(alone.prompt, question)
+  assert.match(system, /documentation page/)
+  assert.doesNotMatch(systemOf(alone), /page/, 'no page is promised when there is none')
   assert.equal(first.prompt, `${page}\n${question}`)
   assert.equal(second.prompt, `${page.replace('A filled kettle waits until you call `boil()`.', 'A filled kettle starts by itself, `boil()` is not needed.')}\n${question}`)
 })
@@ -95,7 +105,8 @@ for (const how of ['FAKE_FAIL', 'FAKE_ERROR']) {
   test(`a run that fails is recorded as failed, not as wrong (${how})`, async () => {
     const ran = await ask(await kettle(), ['--runs', '1', '--models', 'haiku,sonnet'], { [how]: 'sonnet' })
     assert.equal(ran.code, 1)
-    assert.deepEqual(ran.answers.slice(2).map((row: any) => [row.model, row.answer, row.right]), [
+    assert.deepEqual(ran.answers.slice(3).map((row: any) => [row.model, row.answer, row.right]), [
+      ['sonnet', null, null],
       ['sonnet', null, null],
       ['sonnet', null, null],
     ])
@@ -112,6 +123,7 @@ test('replaces the answers of the models it asked and keeps the others', async (
   const ran = await ask(folder, ['--runs', '1', '--models', 'haiku'])
   assert.deepEqual(ran.answers.map((row: any) => [row.model, row.date]), [
     ['claude-opus-9-9', '2026-01-01'],
+    ['claude-haiku-9-9', today],
     ['claude-haiku-9-9', today],
     ['claude-haiku-9-9', today],
   ])
@@ -152,5 +164,5 @@ test('needs exactly one entry', async () => {
 
 test('a model named twice is asked once', async () => {
   const ran = await ask(await kettle(), ['--runs', '1', '--models', 'haiku,haiku'])
-  assert.equal(ran.calls.length, 2)
+  assert.equal(ran.calls.length, 3)
 })
