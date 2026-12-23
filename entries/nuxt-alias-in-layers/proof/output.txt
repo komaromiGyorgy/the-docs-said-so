@@ -15,16 +15,16 @@ Building Nuxt for production...
 [warn] The `css.devSourcemap` option is deprecated. Please use `dev.sourcemap.css` instead.
 ● Bundling server
 ● Prerendering routes
-◆ Client (vite) built in 1.11s · 206.90 kB (76.23 kB gzip)
-  Server (vite) built in 553ms · 89.64 kB
-  Prerendered 4 routes in 2.55s
-  /404.html                                                 129ms
-  /200.html                                                 127ms
-  /                                                         152ms
-  /_payload.json?_b=6f93ac1e-f5bd-4884-8296-5ed11d1dff12  skipped
-  /_payload.json                                             10ms
-◆ Build complete in 7.29s
-  config 504ms · modules 96ms · app 860ms · types 441ms · build 5.39s
+◆ Client (vite) built in 1.31s · 206.90 kB (76.23 kB gzip)
+  Server (vite) built in 482ms · 89.64 kB
+  Prerendered 4 routes in 3.04s
+  /200.html                                                 223ms
+  /404.html                                                 224ms
+  /                                                         235ms
+  /_payload.json?_b=5f1768b2-04f6-4de9-aac3-36e9494f15c2  skipped
+  /_payload.json                                              6ms
+◆ Build complete in 9.14s
+  config 848ms · modules 92ms · app 1.44s · types 714ms · build 6.04s
 ◆ You can now deploy .output/public to any static hosting
 exit status of nuxt generate: 0
 in .output/public/index.html: <p>card: formatted by the fmt.ts of the layer</p>
@@ -40,7 +40,7 @@ Building Nuxt for production...
 ● Building
 [warn] The `css.devSourcemap` option is deprecated. Please use `dev.sourcemap.css` instead.
 ● Bundling client
-[error] ✗ Build failed in 787ms
+[error] ✗ Build failed in 1.18s
 [error] Build failed with 1 error:
 
 [UNLOADABLE_DEPENDENCY] Could not load app/utils/fmt

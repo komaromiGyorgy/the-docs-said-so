@@ -9,8 +9,9 @@ cd "$(dirname "$0")" || exit 1
 export NUXT_TELEMETRY_DISABLED=1 NO_COLOR=1 FORCE_COLOR=0 CI=1
 
 # Everything happens in a copy, which is removed at the end.
+here=$PWD
 mkdir work || exit 1
-trap 'cd .. && rm -rf work' EXIT
+trap 'rm -rf "$here/work"' EXIT
 trap 'exit 1' INT TERM
 cp package.json package-lock.json work/
 cd work || exit 1

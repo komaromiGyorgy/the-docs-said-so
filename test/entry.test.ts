@@ -106,3 +106,9 @@ test('the corrected page differs in that sentence only, also when it holds dolla
   assert.ok(correctedPage(entry).includes(corrected))
   assert.ok(!correctedPage(entry).includes(entry.sentence))
 })
+
+test('names right.json also when it holds nothing', async () => {
+  const folder = await kettle()
+  await writeFile(join(folder, 'right.json'), 'null')
+  await assert.rejects(loadEntry(folder), /kettle: right\.json/)
+})

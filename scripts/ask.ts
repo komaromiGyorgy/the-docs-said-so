@@ -28,7 +28,7 @@ function readArgs() {
     },
   })
   const runs = Number(values.runs)
-  const models = values.models.split(',').map((model) => model.trim()).filter(Boolean)
+  const models = [...new Set(values.models.split(',').map((model) => model.trim()).filter(Boolean))]
   if (positionals.length !== 1 || !Number.isInteger(runs) || runs < 1 || models.length === 0) {
     throw new Error('bad arguments')
   }

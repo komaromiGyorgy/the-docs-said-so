@@ -147,3 +147,8 @@ test('needs exactly one entry', async () => {
   assert.equal(ran.code, 2)
   assert.match(ran.err, /usage: /)
 })
+
+test('a model named twice is asked once', async () => {
+  const ran = await ask(await kettle(), ['--runs', '1', '--models', 'haiku,haiku'])
+  assert.equal(ran.calls.length, 2)
+})

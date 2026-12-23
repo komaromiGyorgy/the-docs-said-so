@@ -95,7 +95,7 @@ export async function loadEntry(folder: string): Promise<Entry> {
   const question = await text('question.md')
   if (!question.trimEnd().endsWith(questionEnding)) fail(`question.md must end with: ${questionEnding}`)
 
-  const { startsWith } = await json('right.json')
+  const startsWith = (await json('right.json'))?.startsWith
   if (startsWith !== 'Yes' && startsWith !== 'No') fail('right.json: "startsWith" must be "Yes" or "No"')
 
   // answers.json is the one file that is not there before the first `ask`.
