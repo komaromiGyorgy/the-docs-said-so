@@ -66,15 +66,23 @@ function claude(model: string, prompt: string, cwd: string): Promise<Reply> {
   }
 
   return new Promise((done, abort) => {
-    const child = spawn('claude', args, { cwd, env, timeout: 180_000 })
+    const child = spawn('claude', args, { cwd, env })
+    // Our own timer: on Node 22 the `timeout` option of spawn keeps running when claude cannot be started.
+    let late = false
+    const timer = setTimeout(() => {
+      late = true
+      child.kill()
+    }, 180_000)
     let out = ''
     let err = ''
     child.stdout.setEncoding('utf8').on('data', (chunk) => (out += chunk))
     child.stderr.setEncoding('utf8').on('data', (chunk) => (err += chunk))
     child.on('error', (error: NodeJS.ErrnoException) => {
+      clearTimeout(timer)
       abort(error.code === 'ENOENT' ? new Error('claude (Claude Code) was not found on PATH') : error)
     })
-    child.on('close', (code, signal) => {
+    child.on('close', (code) => {
+      clearTimeout(timer)
       let reply: any
       try {
         reply = JSON.parse(out)
@@ -85,7 +93,7 @@ function claude(model: string, prompt: string, cwd: string): Promise<Reply> {
       if (code === 0 && answer && !reply.is_error) {
         return done({ model: modelId(reply.modelUsage ?? {}, model), answer })
       }
-      const why = signal ? 'no answer in 180 seconds' : err.trim() || answer || `claude exited with ${code}`
+      const why = late ? 'no answer in 180 seconds' : err.trim() || answer || `claude exited with ${code}`
       done({ failed: why.split('\n')[0]!.slice(0, 200) })
     })
     child.stdin.on('error', () => {})

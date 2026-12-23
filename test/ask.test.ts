@@ -126,8 +126,10 @@ test('leaves answers.json alone when no run succeeds', async () => {
   assert.match(ran.err, /no run succeeded/)
 })
 
-test('says so when claude is not installed', async () => {
+test('says so at once when claude is not installed', async () => {
+  const started = Date.now()
   const ran = await ask(await kettle(), [], { PATH: '/nowhere' })
+  assert.ok(Date.now() - started < 30_000, 'no timer keeps the script waiting')
   assert.equal(ran.code, 2)
   assert.match(ran.err, /claude .* not found/)
   assert.deepEqual(ran.answers, [])
