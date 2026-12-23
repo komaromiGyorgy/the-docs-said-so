@@ -1,7 +1,7 @@
 {
   "name": "the-docs-said-so",
   "version": "0.1.0",
-  "description": "A log of documentation sentences that are wrong, each with a runnable proof and what AI models answered.",
+  "description": "Docs sentences that are wrong, with proof, and what happens when an AI reads them.",
   "private": true,
   "type": "module",
   "engines": {
@@ -18,7 +18,7 @@
     "test": "node --test \"test/*.test.ts\"",
     "check": "node scripts/check.ts",
     "ask": "node scripts/ask.ts",
-    "table": "node scripts/table.ts"
+    "table": "node scripts/table.ts && node scripts/picture.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

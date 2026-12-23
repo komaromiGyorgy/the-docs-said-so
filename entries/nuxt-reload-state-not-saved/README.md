@@ -1,50 +1,66 @@
-# `reloadNuxtApp()` saves the state only with `persistState: true`
+# Nuxt: `reloadNuxtApp()` doesn't save your state unless you ask
 
-Nuxt's page on `reloadNuxtApp` says that it saves the state of the app by default. With Nuxt 4.7.1 it does so only when asked.
+`useState` is where a Nuxt app keeps values that its components share, and `reloadNuxtApp()` reloads the page. The Nuxt docs say that your values are saved by default when you do that. With Nuxt 4.7.1 they aren't. They're gone after the reload, unless you call `reloadNuxtApp({ persistState: true })`.
 
-## What the page says
+## What the docs say
 
-[reloadNuxtApp](https://nuxt.com/docs/4.x/api/utils/reload-nuxt-app):
+This is from the page about [reloadNuxtApp](https://nuxt.com/docs/4.x/api/utils/reload-nuxt-app):
 
 > By default, it will also save the current `state` of your app (that is, any state you could access with `useState`).
 
-Further down, the same page gives the right default: `false`, under `persistState`.
+Further down, the same page lists the option `persistState` with its default, `false`. That part is right, so the page contradicts itself.
 
-[`page.md`](page.md) is the source of that page at [commit 50a1758](https://github.com/nuxt/nuxt/blob/50a1758d8e69619efa4bc76bd6d6143b4a04215b/docs/4.api/3.utils/reload-nuxt-app.md), unchanged. It is Copyright (c) 2016-present Nuxt Team, under the MIT licence in [`page.LICENSE`](page.LICENSE).
+## What really happens
 
-## What happens
+A plain `reloadNuxtApp()` never writes your state to `sessionStorage`. After the reload everything is back at its first value. Turning on `experimental.restoreState` doesn't help, because there's nothing saved that it could restore.
 
-A plain `reloadNuxtApp()` does not write the state to `sessionStorage`. After the reload the state is back at its first value, even with `experimental.restoreState` turned on, because there is nothing to restore. With `reloadNuxtApp({ persistState: true })` the state is saved and comes back.
+With `persistState: true` the state is saved, and it comes back.
 
-## The proof
+## See it yourself
 
-[`proof/`](proof) is an app with a counter in `useState` and `experimental.restoreState: true`. `sh proof/run.sh` builds and starts it, raises the counter to 3 in Chromium and reloads the page in both ways. It works in a copy and removes it. From [`proof/output.txt`](proof/output.txt), the output of one run:
+```sh
+sh entries/nuxt-reload-state-not-saved/proof/run.sh
+```
+
+It takes about 20 seconds here, download included. The script starts a small app with a counter, clicks it up to 3 in a real browser and then reloads the page in both ways:
 
 ```
 reloadNuxtApp(): count before 3, after 0; sessionStorage keys written: nuxt:reload
 reloadNuxtApp({ persistState: true }): count before 3, after 3; sessionStorage keys written: nuxt:reload, nuxt:reload:state
 ```
 
-## The answers
+Look at the first line: the counter goes from 3 to 0. Everything the script printed is in [output.txt](proof/output.txt).
 
-The question, in [`question.md`](question.md):
+## What the models said
+
+This was the question:
 
 > A Nuxt 4.7 app has `experimental.restoreState: true`. A component keeps a counter in `useState`, and a button calls `reloadNuxtApp()` with no arguments. Will the counter still have its value after the reload?
 
-The right answer is No. It was asked on 2026-12-23 with Claude Code 2.1.356, ten times per model without the page, with the page as it is, and with the sentence corrected.
+The right answer is no.
 
-| Model | No page | Page as it is | Sentence corrected |
-| --- | --- | --- | --- |
-| claude-haiku-5-5 | 9 of 10 right | 3 of 10 right | 10 of 10 right |
-| claude-sonnet-5-6 | 10 of 10 right | 10 of 10 right | 10 of 10 right |
-| claude-opus-5-6 | 10 of 10 right | 10 of 10 right | 10 of 10 right |
+<!-- answers -->
+| Right answers out of 10 | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+| --- | :-: | :-: | :-: |
+| Without the page | 9 | 10 | 10 |
+| With the page | **3** | 10 | 10 |
+| With the sentence fixed | 10 | 10 | 10 |
 
-Without the page Haiku gave the right default nine times. With the page it followed the sentence seven times and took the default from the list of options three times. Sonnet and Opus took it from there every time, and pointed out in all twenty runs that the sentence contradicts it. Every answer is in [`answers.json`](answers.json).
+Asked on 23 December 2026. The sentence is still in the docs.
+<!-- /answers -->
 
-The corrected version replaces that one sentence with:
+**Haiku** knew the right default nine times out of ten. With the page in front of it, it believed the wrong sentence seven times. The other three times it used the list of options further down.
+
+**Sonnet and Opus** used that list every time. In all twenty answers they also pointed out that the page contradicts itself.
+
+All the answers are in [answers.json](answers.json).
+
+## The sentence I would write
 
 > By default, it does not save the current `state` of your app (any state you could access with `useState`); pass `persistState: true` to save it.
 
-## State
+## Has anyone reported it?
 
-The sentence was in the docs on 2026-12-23. A search of Nuxt's issues and pull requests on that day found none about it.
+I searched Nuxt's issues and pull requests on 23 December 2026 and found nobody who mentioned this sentence.
+
+[page.md](page.md) is a copy of the docs page [from that day](https://github.com/nuxt/nuxt/blob/50a1758d8e69619efa4bc76bd6d6143b4a04215b/docs/4.api/3.utils/reload-nuxt-app.md). It belongs to the Nuxt team (Copyright (c) 2016-present, MIT licence, see [page.LICENSE](page.LICENSE)).

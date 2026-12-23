@@ -1,5 +1,5 @@
 {
-  "title": "`getByRole` matches the whole `name`, with the same case, unless `exact` is `false`",
+  "title": "Vitest: `getByRole` needs the whole name now",
   "project": "Vitest",
   "version": "5.1.2",
   "page": "https://vitest.dev/api/browser/locators",

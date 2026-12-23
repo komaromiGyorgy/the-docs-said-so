@@ -1,5 +1,5 @@
 {
-  "title": "An `import` with `~/` or `@/` in a component or composable of a layer finds the layer's own file",
+  "title": "Nuxt: an `import` with `~/` inside a layer looks in the layer",
   "project": "Nuxt",
   "version": "4.7.1",
   "page": "https://nuxt.com/docs/4.x/guide/going-further/layers",

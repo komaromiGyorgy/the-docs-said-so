@@ -1,5 +1,5 @@
 {
-  "title": "`reloadNuxtApp()` saves the state only with `persistState: true`",
+  "title": "Nuxt: `reloadNuxtApp()` doesn't save your state unless you ask",
   "project": "Nuxt",
   "version": "4.7.1",
   "page": "https://nuxt.com/docs/4.x/api/utils/reload-nuxt-app",

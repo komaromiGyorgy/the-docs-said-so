@@ -1,5 +1,5 @@
 {
-  "title": "`vitest/snapshot` no longer exists, the class comes from `vitest/runtime`",
+  "title": "Vitest: `vitest/snapshot` is gone, use `vitest/runtime`",
   "project": "Vitest",
   "version": "5.1.2",
   "page": "https://vitest.dev/config/snapshotenvironment",

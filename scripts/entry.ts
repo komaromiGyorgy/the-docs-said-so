@@ -113,6 +113,29 @@ export async function loadEntry(folder: string): Promise<Entry> {
   return { ...entry, name, folder, pageText, question, startsWith, answers }
 }
 
+/** "Haiku 5.5" for claude-haiku-5-5. Any other id stays as it is. */
+export function modelName(id: string): string {
+  const [, family, major, minor] = /^claude-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(id) ?? []
+  if (!family) return id
+  return `${family.charAt(0).toUpperCase()}${family.slice(1)} ${minor ? `${major}.${minor}` : major}`
+}
+
+/** The models that answered, smallest first, so asking one of them again does not move it in a table. */
+export function models(answers: Answer[]): string[] {
+  const place = (model: string): number => {
+    const at = ['haiku', 'sonnet', 'opus'].findIndex((family) => model.includes(family))
+    return at < 0 ? 3 : at
+  }
+  return [...new Set(answers.map((row) => row.model))].sort((a, b) => place(a) - place(b) || a.localeCompare(b))
+}
+
+/** Failed runs are counted apart, because they are no answer. */
+export function count(answers: Answer[], page: Variant): { right: number; of: number; failed: number } {
+  const asked = answers.filter((row) => row.page === page)
+  const failed = asked.filter((row) => row.right === null).length
+  return { right: asked.filter((row) => row.right).length, of: asked.length - failed, failed }
+}
+
 export const entriesFolder = join(import.meta.dirname, '..', 'entries')
 
 export async function entryFolders(folder: string): Promise<string[]> {

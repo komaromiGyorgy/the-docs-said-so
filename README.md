@@ -1,118 +1,217 @@
 # The docs said so
 
-A component in a Nuxt layer imports `~/utils/fmt`, and only the layer has that file. Does the import resolve? Claude Opus 5.6 knows. Asked ten times with nothing to read, it was right ten times:
+Docs can be wrong. When an AI reads them, it can get things wrong too, even things it knew before.
 
-> Yes. Nuxt's `experimental.localLayerAliases` option is on by default, so `~` in a file inside a layer resolves to that layer's own source directory (`layers/a-base/app/`) at build time, not the main project's `app/`.
+Here's one test. Claude Opus 5.6 got the same question about Nuxt ten times from memory, ten times with the docs page in front of it, and ten times with one sentence on that page fixed:
 
-Then it was given Nuxt's own page about layers before the question. Now it was right once and wrong nine times:
+![Ten tries each for Claude Opus 5.6 on the same question. From memory, without the docs: 10 of 10 right. After reading the docs page: 1 of 10 right. After reading it with one sentence fixed: 10 of 10 right.](docs/opus.svg)
 
-> No. Global aliases like `~/` resolve relative to the user's project (here the root `app/` directory), not the layer, so `~/utils/fmt` points to the nonexistent `app/utils/fmt.ts`; use a relative path (`../utils/fmt`) or the named layer alias (`#layers/a-base/app/utils/fmt`) instead.
+One sentence took it from ten right answers to one. If you let an AI read the docs for you, a mistake like that can end up in your code. It's hard to spot, because you trust the docs.
 
-One sentence on that page is wrong. With that sentence corrected, it was right ten times again.
+This repo collects sentences like that. There are four so far, two from Nuxt and two from Vitest. For each one you can:
 
-This is a log of such sentences. Each entry has the sentence, a proof you can run, what three models answer without the page, with it and with the sentence corrected, and whether the project has fixed it.
+- [read what the docs say](#the-four-sentences) and what really happens
+- [run a small project](#try-it) that proves it
+- look at every answer the models gave
 
-<!-- table start -->
-Right answers out of 10: without the page → with the page as it is → with that one sentence corrected. Bold means the page made it worse. Asked on 2026-12-23.
+## The four sentences
 
-| The docs say | What happens | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
-| --- | --- | --- | --- | --- |
-| [Nuxt 4.7.1](entries/nuxt-alias-in-layers/), still in the docs: When importing using global aliases (such as `~/` and `@/`) in a layer components and composables, note that these aliases are resolved relative to the user's project paths. As a workaround, you can **use relative paths** to import them, or use named layer aliases. | An `import` with `~/` or `@/` in a component or composable of a layer finds the layer's own file | 0&nbsp;→&nbsp;0&nbsp;→&nbsp;10 | 10&nbsp;→&nbsp;10&nbsp;→&nbsp;10 | **10&nbsp;→&nbsp;1&nbsp;→&nbsp;10** |
-| [Nuxt 4.7.1](entries/nuxt-reload-state-not-saved/), still in the docs: By default, it will also save the current `state` of your app (that is, any state you could access with `useState`). | `reloadNuxtApp()` saves the state only with `persistState: true` | **9&nbsp;→&nbsp;3&nbsp;→&nbsp;10** | 10&nbsp;→&nbsp;10&nbsp;→&nbsp;10 | 10&nbsp;→&nbsp;10&nbsp;→&nbsp;10 |
-| [Vitest 5.1.2](entries/vitest-locator-name-match/), still in the docs: By default, matching is case-insensitive and searches for a substring. | `getByRole` matches the whole `name`, with the same case, unless `exact` is `false` | 0&nbsp;→&nbsp;10&nbsp;→&nbsp;10 | 10&nbsp;→&nbsp;10&nbsp;→&nbsp;10 | 7&nbsp;→&nbsp;10&nbsp;→&nbsp;10 |
-| [Vitest 5.1.2](entries/vitest-snapshot-entry-point/), still in the docs: You can extend default `VitestSnapshotEnvironment` from `vitest/snapshot` entry point if you need to overwrite only a part of the API. | `vitest/snapshot` no longer exists, the class comes from `vitest/runtime` | 0&nbsp;→&nbsp;0&nbsp;→&nbsp;10 | 10&nbsp;→&nbsp;10&nbsp;→&nbsp;10 | **10&nbsp;→&nbsp;7&nbsp;→&nbsp;10** |
-<!-- table end -->
+Haiku, Sonnet and Opus are three Claude models. Haiku is the smallest one, Opus the biggest. The tables show how many of their ten answers were right.
 
-The link in the first column leads to the entry, with the proof and every stored answer.
+I asked on 23 December 2026, and all four sentences were still in the docs that day. I tested with Nuxt 4.7.1 and Vitest 5.1.2.
 
-Not every wrong answer is the page's fault. Haiku is wrong about the first and the last question with or without the page, so those sentences only confirm what it already believes. And the third page helps, although one of its sentences is wrong: it gives the right default under another option, and both models that were unsure found it there.
+### 1. Nuxt: where does `~/` point inside a layer?
 
-An entry says nothing against a project as a whole: code changes, docs age, and a good page can hold one such sentence.
+A layer is a small Nuxt project that your app builds on. `~/` is a shortcut for "the app folder". But when an `import` inside a layer starts with `~/`, whose app folder is it?
 
-## How an entry gets in
+- **The docs say:** your main project's.
+- **What really happens:** it's the layer's own, and has been since 2023.
+- **What the models did:** Opus knew the right answer. Then it read the page, and nine times out of ten it went with the page. Sonnet noticed every time that the page was wrong. Haiku gets it wrong with and without the page.
 
-- The sentence is in the published docs of a public project.
-- Code run against a pinned version shows that it is wrong. Reading the source is not enough, and nothing goes in on suspicion.
-- The project's issues and pull requests were searched for it.
-- A question with a yes or no answer follows from it, and the proof settles which one is right. The answers do not decide whether a case gets in: an entry stays when its page misleads no model.
-- The page is copied at a commit, unchanged, under its own licence.
+<!-- nuxt-alias-in-layers -->
+| Right answers out of 10 | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+| --- | :-: | :-: | :-: |
+| Without the page | 0 | 10 | 10 |
+| With the page | 0 | 10 | **1** |
+| With the sentence fixed | 10 | 10 | 10 |
+<!-- /nuxt-alias-in-layers -->
 
-An entry is a folder under `entries/`, readable without any tool:
+**Bold** means that the model did worse with the page than without it.
 
-```
-README.md       what the page says, what happens, the proof, the answers, the state
-entry.json      the sentence, its correction, where the page is, the state
-question.md     the question put to the models
-right.json      the word a right answer starts with
-page.md         the docs page at that commit
-page.LICENSE    the licence of that page
-proof/          a small project, run.sh and the output of a real run
-answers.json    every answer, with model id, run and date
-```
+[See the proof and all the answers](entries/nuxt-alias-in-layers/)
 
-## Running it
+### 2. Nuxt: does `reloadNuxtApp()` keep your state?
 
-Clone the repository first. `check`, `ask` and `table` need Node 22.18 or newer and no packages, so there is nothing to install for them.
+`useState` is where a Nuxt app keeps values that its components share. `reloadNuxtApp()` reloads the page. The values can survive that, but only if they get saved first.
 
-`npm run check` fetches each page as it is now and looks for the sentence:
+- **The docs say:** it's saved by default.
+- **What really happens:** it's only saved if you pass `persistState: true`. The same page says this too, a bit further down.
+- **What the models did:** this time the page confused Haiku, which went from 9 right answers to 3. Sonnet and Opus noticed that the page contradicts itself.
 
-```
-$ npm run check
-nuxt-alias-in-layers: still in the docs
-nuxt-reload-state-not-saved: still in the docs
-vitest-locator-name-match: still in the docs
-vitest-snapshot-entry-point: still in the docs
-```
+<!-- nuxt-reload-state-not-saved -->
+| Right answers out of 10 | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+| --- | :-: | :-: | :-: |
+| Without the page | 9 | 10 | 10 |
+| With the page | **3** | 10 | 10 |
+| With the sentence fixed | 10 | 10 | 10 |
+<!-- /nuxt-reload-state-not-saved -->
 
-It exits with 1 when an entry's state no longer matches the page or an open entry's page has moved, and with 2 when a page or an entry cannot be read. Line breaks and repeated spaces do not count. A workflow is set to run it every week.
+[See the proof and all the answers](entries/nuxt-reload-state-not-saved/)
 
-A proof runs with `sh entries/<entry>/proof/run.sh`. It installs the pinned version from npm into a copy, removes the copy at the end, and exits with 1 when the result is not as described. Two of the proofs run in a browser and also need the Chromium of Playwright 1.65.1. Their `run.sh` names the command that installs it.
+### 3. Vitest: does the name "Click" find a "Click Me!" button?
 
-`npm run ask` also needs [Claude Code](https://claude.com/claude-code), installed and signed in:
+In Vitest's browser mode, your tests run in a real browser. There you can find a button by its name, like this: `getByRole('button', { name: 'Click' })`.
 
-```
-npm run ask -- nuxt-alias-in-layers
-npm run ask -- nuxt-alias-in-layers --runs 2 --models haiku
-npm run table
-```
+- **The docs say:** a part of the name is enough, and capitals don't matter.
+- **What really happens:** since Vitest 5 you need the whole name, with the right capitals. "Click" finds nothing.
+- **What the models did:** here the page helped them, even with a wrong sentence on it. The right answer is on the same page, under a different option, and they found it there. The sentence is still wrong, so it stays on the list.
 
-The first line makes 90 calls, which count against the account's usage. Each model (haiku, sonnet, opus) gets the question ten times alone, ten times after the page as it is, and ten times after the page with the one sentence replaced. The stored answers of the models asked are replaced, and those of other models stay. `npm run table` then rewrites the table above. The table in an entry's own README and the line quoted below are written by hand, and `npm test` fails until they match.
+<!-- vitest-locator-name-match -->
+| Right answers out of 10 | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+| --- | :-: | :-: | :-: |
+| Without the page | 0 | 10 | 7 |
+| With the page | 10 | 10 | 10 |
+| With the sentence fixed | 10 | 10 | 10 |
+<!-- /vitest-locator-name-match -->
 
-A real line from the run of 2026-12-23:
+[See the proof and all the answers](entries/vitest-locator-name-match/)
+
+### 4. Vitest: where do you import `VitestSnapshotEnvironment` from?
+
+Vitest can save a result in a file and compare it with the next run. That file is called a snapshot. You need this class when you want to change how it's written.
+
+- **The docs say:** import it from `vitest/snapshot`.
+- **What really happens:** Vitest 5 removed that path. It's `vitest/runtime` now.
+- **What the models did:** Opus went along with the page in 3 of 10 tries. Each time it also said to check the installed version, which is good advice. Haiku gets this one wrong with and without the page.
+
+<!-- vitest-snapshot-entry-point -->
+| Right answers out of 10 | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+| --- | :-: | :-: | :-: |
+| Without the page | 0 | 10 | 10 |
+| With the page | 0 | 10 | **7** |
+| With the sentence fixed | 10 | 10 | 10 |
+<!-- /vitest-snapshot-entry-point -->
+
+[See the proof and all the answers](entries/vitest-snapshot-entry-point/)
+
+## Try it
+
+You need Node 22.18 or newer. Step 1 takes a few seconds, the others less than a minute each.
+
+1. **Check if the sentences are still in the docs.** There's nothing to install for this.
+
+   ```sh
+   git clone https://github.com/komaromiGyorgy/the-docs-said-so
+   cd the-docs-said-so
+   npm run check
+   ```
+
+   It gets the current version of each page from the Nuxt and Vitest repos and prints one line per sentence:
+
+   ```
+   nuxt-alias-in-layers: still in the docs
+   nuxt-reload-state-not-saved: still in the docs
+   vitest-locator-name-match: still in the docs
+   vitest-snapshot-entry-point: still in the docs
+   ```
+
+2. **Run one of the proofs.** This one builds a small Nuxt project in a temporary folder, prints what works and what doesn't, and deletes the folder again.
+
+   ```sh
+   sh entries/nuxt-alias-in-layers/proof/run.sh
+   ```
+
+3. **Ask the models yourself.** You need [Claude Code](https://claude.com/claude-code) for this, and it counts towards your usage. This line asks Haiku two times in each of the three ways, so six times in total.
+
+   ```sh
+   npm run ask -- nuxt-alias-in-layers --runs 2 --models haiku
+   ```
+
+   This overwrites the answers in the repo. `git checkout entries` brings them back.
+
+## Before you quote these numbers
+
+- **Ten tries aren't many.** In an earlier round on the same day, Opus got number 4 right five times out of five with the page. In the round you see here it was 7 out of 10.
+- **The models could only read and answer.** They couldn't run anything. A coding agent that builds the project might notice the mistake on its own.
+- **The fixed sentence almost gives the answer away.** So the last row shows that a model reads the page. It doesn't show that it understands Nuxt or Vitest.
+- **I'm not saying these projects have bad docs.** Code changes, and sometimes a sentence is left behind.
+
+## Found a wrong sentence?
+
+[Open an issue](https://github.com/komaromiGyorgy/the-docs-said-so/issues) with these three things:
+
+1. the sentence, with a link to the page
+2. the version you use
+3. a way to see that it's wrong, like a few commands or a small project
+
+I only add a sentence when running code shows that it's wrong. Reading the source isn't enough, because it's easy to miss something.
+
+## More details
+
+<details>
+<summary><b>What's inside an entry</b></summary>
+
+<br>
+
+Every sentence has its own folder in [entries](entries/). You can read all of it without any tools.
+
+| File | What it is |
+| --- | --- |
+| `README.md` | the whole story |
+| `page.md` | the docs page, copied on the day I found the sentence |
+| `proof/` | the small project, a `run.sh` to start it, and what it printed for me |
+| `question.md` | the question I asked the models |
+| `right.json` | how a right answer starts, "Yes" or "No" |
+| `answers.json` | every answer, with the model and the date |
+| `entry.json` | the sentence, the fixed version and the links, for the scripts |
+
+</details>
+
+<details>
+<summary><b>How I asked the models</b></summary>
+
+<br>
+
+`npm run ask -- nuxt-alias-in-layers` asks Haiku, Sonnet and Opus ten times each in three ways: without the page, with the page, and with the one sentence fixed. That's 90 calls for one entry and 360 for all four.
+
+Each call starts Claude Code in an empty folder, with no tools, no memory and none of my settings. The model gets this instruction, the docs page and the question:
+
+> You are a coding agent. You are given a documentation page and then a question.
+
+Without the page, the second part is "You are given a question." Claude Code adds a few lines of its own that I can't turn off, for example the e-mail address of the account.
+
+Every question can be answered with yes or no. An answer counts as right when it starts with the right word. If a call fails, it's saved as failed and not as wrong.
+
+There's one question per sentence, and I already knew the right answer when I wrote it.
+
+This is one of the real answers, the way `ask` prints it:
 
 ```
 haiku, as it is, run 1: wrong. No. The `~/` alias resolves to the user's project (`app/utils/fmt` in the project root), not to the layer, so the import fails unless the project has its own `fmt.ts`. Inside a layer, use a relative import (`../utils/fmt`) or a named layer alias instead.
 ```
 
-Each call is `claude -p` from an empty folder, with no tools, settings, memory or `CLAUDE.md` files, and this system prompt: "You are a coding agent. You are given a documentation page and then a question." Without the page it ends with "You are given a question." Claude Code still adds a few lines of its own, among them the e-mail address of the signed-in account. An answer is right when its first word is the one in `right.json`. A run that fails is stored as failed, not as wrong.
+</details>
 
-The tests use an invented entry and a stand-in for `claude`, so they need no account:
+<details>
+<summary><b>What the commands do</b></summary>
 
-```
-npm ci
-npm run build
-npm test
-```
+<br>
 
-## Suggesting a case
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Looks for each sentence on the live page. It ends with exit code 1 when one of them has changed. It also runs on GitHub every Monday. |
+| `npm run ask -- <entry>` | Asks the models. You can add `--runs 2` or `--models haiku,sonnet`. |
+| `npm run table` | Puts new numbers into the tables and the picture. |
+| `npm ci`, then `npm test` | Runs the tests. They use a made-up entry and a fake `claude`, so they don't need an account. |
 
-Open an issue with the sentence, a link to the page, and a way to show that it is wrong: a few commands or a small project, with the version.
+`check` only finds the exact sentence. If somebody rewrites it and it's still wrong, the script says it's gone, so I have to look at those myself.
 
-## What this does not show
+Two of the proofs open a real browser. If it's missing, their `run.sh` tells you the command to install it. I've only run all this on Linux.
 
-- Ten runs per model and page are few. 1 of 10 says how often the model was right in those runs, not how often it would be. In an earlier round on the same day Opus was right about the last question in 5 of 5 runs with the page as it is, now in 7 of 10.
-- Each entry asks one question, written by someone who already knew the answer.
-- The model has no tools, so it cannot try the code. An agent that runs the build may find the truth anyway.
-- The corrected page changes one sentence and nothing else. Where an example next to it shows the old behaviour too, that example is still there.
-- The corrected sentence states the answer almost outright. Right answers there show that the model uses the page, not that it understands the project.
-- Models and docs change. A number holds for its model id and its date.
-- A proof holds for the version it names.
-- `check` looks for the exact sentence. A rewrite that is still wrong shows up as gone, which is why a person has to look.
+</details>
 
-## How this was made
+## How I made this
 
-Planned, written and reviewed with Claude Code. The tests, `check` against the live pages, the proof of every entry and the 360 calls behind the table were all run on 2026-12-23, on Linux with Node 26.
+Claude Code wrote most of the code and text here. I told it what I wanted and where to go next.
 
-## Licence
-
-MIT for the scripts and the texts of this repository. Each `page.md` belongs to its project and keeps the licence in the `page.LICENSE` next to it.
+The scripts and texts are under the MIT licence. The copied docs pages belong to Nuxt and Vitest, and each has its own licence file next to it.
