@@ -1,0 +1,242 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 1,
+    "answer": "No. The `~/` alias resolves to your project's directory, not the layer's, so it looks for `app/utils/fmt.ts` in your project, which doesn't exist.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 2,
+    "answer": "No. The docs say global aliases like `~/` resolve relative to the user's project, not the layer, so `~/utils/fmt` looks for `app/utils/fmt.ts` in your project, where it doesn't exist. Using a relative path (`../utils/fmt`) or a named layer alias would resolve it.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 3,
+    "answer": "No. The `~/` alias always resolves against your project's source directory (`app/` in Nuxt 4), so it points to `<project>/app/utils/fmt`, which doesn't exist. Layer files aren't merged into that path, so the import fails unless you use a relative path (`../../utils/fmt`) or a named layer alias.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 4,
+    "answer": "No. The layer docs say global aliases such as `~/` resolve relative to the user's project, so this points to `<project>/app/utils/fmt`, which doesn't exist. Importing `../../utils/fmt` or using a named layer alias would resolve to the layer's file.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 5,
+    "answer": "**No.** The `~/` alias resolves against your project's source directory (`app/` in Nuxt 4), not the layer, so it looks for `app/utils/fmt.ts` in the project and doesn't find it. A relative path such as `../../utils/fmt` or a named layer alias would resolve.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 1,
+    "answer": "Yes. With the default settings, `~/` in a layer's components is resolved relative to that layer, so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`, which exists.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 2,
+    "answer": "Yes. With the default `experimental.localLayerAliases`, the `~/` alias in a layer's components and composables resolves relative to that layer, so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 3,
+    "answer": "Yes. With the default `experimental.localLayerAliases` (true), the `~/` alias in a layer's components and composables resolves relative to that layer, so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 4,
+    "answer": "Yes. With the default `experimental.localLayerAliases` setting, the `~/` alias used in a layer's components resolves relative to that layer, so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 5,
+    "answer": "Yes. With the default `experimental.localLayerAliases` setting, `~/` used in a layer's components resolves relative to that layer, so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 1,
+    "answer": "Yes: although this page says `~/` resolves against the user's project, my understanding is that Nuxt's layer-aliasing transform (not verified here against 4.7 source) rewrites `~/` in a layer's own files to that layer's source directory (`layers/a-base/app/`), so `~/utils/fmt` finds the file.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 2,
+    "answer": "Yes: as I recall Nuxt's source (not verified here), its layer-aliasing plugin resolves `~` in a local layer's file against that layer's own `app/` directory, so `~/utils/fmt` finds `layers/a-base/app/utils/fmt.ts`, despite the page saying these aliases resolve against your project's paths.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 3,
+    "answer": "Yes: although the page says `~/` resolves against your project, my knowledge of Nuxt's source (not verified here) is that its built-in layer-aliasing plugin rewrites `~/` in a layer's files to that layer's own `app/` directory, so this import finds `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 4,
+    "answer": "Yes: although the page says `~/` in a layer resolves against your project, Nuxt's `experimental.localLayerAliases` setting, enabled by default as far as I know (I haven't verified this against 4.7), resolves it against the local layer's own `app/` directory, so it finds `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 5,
+    "answer": "Yes: Nuxt's `experimental.localLayerAliases` setting, on by default as I recall it (I haven't verified this against 4.7 here), resolves `~/` inside a local layer such as `layers/a-base` to that layer's own `app/` directory, even though the page's \"Relative Paths and Aliases\" section says it resolves against your project.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 1,
+    "answer": "Yes: with default settings (`experimental.localLayerAliases` not disabled), `~/` used in a layer's component resolves relative to that layer, so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts` (the layer's `app/` source directory), not to your project's `app/`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 2,
+    "answer": "Yes: `experimental.localLayerAliases` is on by default, so `~/` in a layer's component resolves relative to that layer's `app/` directory, and `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 3,
+    "answer": "Yes: `experimental.localLayerAliases` is on by default, so `~/` inside a layer's component resolves relative to that layer's source directory (`layers/a-base/app/`), making `~/utils/fmt` point to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 4,
+    "answer": "Yes: with `experimental.localLayerAliases` enabled by default, `~/` in a layer's component resolves relative to that layer's source directory (`layers/a-base/app/` under Nuxt 4's structure), not your project's, so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 5,
+    "answer": "Yes, because global aliases such as `~/` used in a layer's components resolve relative to that layer by default (`experimental.localLayerAliases`), so in Nuxt 4 `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 1,
+    "answer": "No. In a layer, `~/` resolves relative to the consuming project's `app/` directory rather than the layer's own, so it looks for `app/utils/fmt.ts` in your project, which doesn't exist (use a relative path such as `../utils/fmt` or the named alias `#layers/a-base/app/utils/fmt` instead).",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 2,
+    "answer": "No. In a layer's components, `~/` resolves relative to the user's project rather than the layer, so `~/utils/fmt` points to the project's own `app/utils/fmt`, which doesn't exist (use a relative path like `../utils/fmt` or the layer alias `#layers/a-base/app/utils/fmt` instead).",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 3,
+    "answer": "No. `~/` is resolved relative to the user's project rather than the layer, so it points to the project's own `app/utils/fmt`, which doesn't exist; use a relative path (`../utils/fmt`) or the named layer alias (`#layers/a-base/app/utils/fmt`) instead.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 4,
+    "answer": "No. In a layer's components, `~/` resolves relative to the user's project (its `app/` directory by default in Nuxt 4), so the import looks for `app/utils/fmt.ts` in the project, which doesn't exist, rather than the layer's own file.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 5,
+    "answer": "No. In a layer, `~/` resolves relative to the consuming project's `app/` directory rather than the layer's own, so the import looks for `app/utils/fmt.ts` in your project, which doesn't exist (use a relative path like `../utils/fmt` or the alias `#layers/a-base/app/utils/fmt` instead).",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 1,
+    "answer": "Yes. Global aliases like `~/` used in a layer's components are resolved relative to that layer rather than the user's project (`experimental.localLayerAliases` is on by default), so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 2,
+    "answer": "Yes. With the default settings (`experimental.localLayerAliases` enabled), `~/` in a layer's components resolves relative to that layer rather than the user's project, so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`, which exists.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 3,
+    "answer": "Yes. Global aliases such as `~/` used in a layer's components are resolved relative to that layer by default (`experimental.localLayerAliases` is on), so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 4,
+    "answer": "Yes. Global aliases like `~/` used in a layer's components are resolved relative to that layer by default (`experimental.localLayerAliases` is on), so `~/utils/fmt` in `Card.vue` points to `layers/a-base/app/utils/fmt.ts`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 5,
+    "answer": "Yes. With the default settings (`experimental.localLayerAliases` enabled), `~/` in a layer's components resolves relative to that layer rather than the user's project, so `~/utils/fmt` points to `layers/a-base/app/utils/fmt.ts`, which exists.",
+    "right": true,
+    "date": "2026-12-23"
+  }
+]

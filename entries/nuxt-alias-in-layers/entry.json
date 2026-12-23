@@ -1,0 +1,13 @@
+{
+  "title": "In the components and composables of a layer, `~/` and `@/` point into the layer",
+  "project": "Nuxt",
+  "version": "4.7.1",
+  "page": "https://nuxt.com/docs/4.x/guide/going-further/layers",
+  "source": "https://raw.githubusercontent.com/nuxt/nuxt/4.x/docs/3.guide/6.going-further/7.layers.md",
+  "commit": "50a1758d8e69619efa4bc76bd6d6143b4a04215b",
+  "sentence": "When importing using global aliases (such as `~/` and `@/`) in a layer components and composables, note that these aliases are resolved relative to the user's project paths. As a workaround, you can **use relative paths** to import them, or use named layer aliases.",
+  "corrected": "Global aliases (`~/`, `@/`, `~~/` and `@@/`) used in the components and composables of a layer are resolved relative to that layer, not to the user's project. To turn this off, set `experimental.localLayerAliases` to `false`.",
+  "found": "2026-12-23",
+  "state": "in the docs",
+  "fixedBy": null
+}
