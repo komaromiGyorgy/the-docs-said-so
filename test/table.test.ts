@@ -37,9 +37,9 @@ test('writes one row per entry between the markers and leaves the rest', async (
   assert.equal(await readFile(readme, 'utf8'), `Before.
 
 <!-- table start -->
-| The docs say | What happens | Right answers: page as it is, then sentence corrected | State |
+| The docs say | What happens | Right answers with the page as it is, then with the sentence corrected | State |
 | --- | --- | --- | --- |
-| [Teapot 2.0.0](entries/kettle/): A filled kettle waits until you call \`boil()\`. | The kettle starts when it is filled | claude-haiku-9-9: 1 of 2, then 2 of 2 (2026-01-02)<br>claude-opus-9-9: 1 of 1, then 1 of 1, 1 failed (2026-01-02) | in the docs |
+| [Teapot 2.0.0](entries/kettle/): A filled kettle waits until you call \`boil()\`. | The kettle starts when it is filled | claude-haiku-9-9: 1&nbsp;of&nbsp;2,&nbsp;then&nbsp;2&nbsp;of&nbsp;2<br>claude-opus-9-9: 1&nbsp;of&nbsp;1,&nbsp;then&nbsp;1&nbsp;of&nbsp;1,&nbsp;1&nbsp;failed<br>asked 2026-01-02 | in the docs |
 <!-- table end -->
 
 After | this.
@@ -86,4 +86,15 @@ test('lists the models in one order, however the answers were stored', async () 
   await run()
   const listed = [...(await readFile(readme, 'utf8')).matchAll(/claude-(\w+)-9-9:/g)].map((match) => match[1])
   assert.deepEqual(listed, ['haiku', 'sonnet', 'opus', 'other'])
+})
+
+test('gives each model its own date when they were asked on different days', async () => {
+  const { readme, run } = await repo([
+    row('claude-haiku-9-9', 'as it is', 1, true, '2026-01-02'),
+    row('claude-opus-9-9', 'as it is', 1, true, '2026-03-04'),
+  ])
+  await run()
+  const written = await readFile(readme, 'utf8')
+  assert.match(written, /claude-haiku-9-9: [^<|]* \(2026-01-02\)<br>claude-opus-9-9: [^<|]* \(2026-03-04\) \|/)
+  assert.doesNotMatch(written, /asked 2026/)
 })

@@ -33,13 +33,17 @@ function scores(answers: Answer[]): string {
   if (answers.length === 0) return 'not asked yet'
   const models = [...new Set(answers.map((row) => row.model))]
     .sort((a, b) => place(a) - place(b) || a.localeCompare(b))
-  return models.map((model) => {
+  const days = (rows: Answer[]): string => [...new Set(rows.map((row) => row.date))].join(' and ')
+  const oneDay = new Set(answers.map((row) => row.date)).size === 1
+  const lines = models.map((model) => {
     const mine = answers.filter((row) => row.model === model)
     const before = score(mine.filter((row) => row.page === 'as it is'))
     const after = score(mine.filter((row) => row.page === 'corrected'))
-    const dates = [...new Set(mine.map((row) => row.date))].join(' and ')
-    return `${model}: ${before}, then ${after} (${dates})`
-  }).join('<br>')
+    // Kept on one line, because the column is narrow and the numbers are what people look for.
+    const numbers = `${before}, then ${after}`.replaceAll(' ', '&nbsp;')
+    return `${model}: ${numbers}${oneDay ? '' : ` (${days(mine)})`}`
+  })
+  return [...lines, ...(oneDay ? [`asked ${days(answers)}`] : [])].join('<br>')
 }
 
 function table(entries: Entry[], from: string): string {
@@ -49,7 +53,7 @@ function table(entries: Entry[], from: string): string {
     return `| [${cell(`${entry.project} ${entry.version}`)}](${link}/): ${cell(entry.sentence)} | ${cell(entry.title)} | ${scores(entry.answers)} | ${state} |`
   })
   return [
-    '| The docs say | What happens | Right answers: page as it is, then sentence corrected | State |',
+    '| The docs say | What happens | Right answers with the page as it is, then with the sentence corrected | State |',
     '| --- | --- | --- | --- |',
     ...rows,
   ].join('\n')
