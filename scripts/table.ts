@@ -15,12 +15,11 @@ const end = '<!-- table end -->'
 
 const cell = (text: string): string => text.replace(/\s+/g, ' ').replaceAll('|', '\\|')
 
-/** "1 of 5", with the failed runs counted apart. */
-function score(rows: Answer[]): string {
-  if (rows.length === 0) return 'not asked'
-  const failed = rows.filter((row) => row.right === null).length
-  const right = rows.filter((row) => row.right === true).length
-  return `${right} of ${rows.length - failed}${failed ? `, ${failed} failed` : ''}`
+/** "Haiku 5.5" for claude-haiku-5-5. Any other id stays as it is. */
+function modelName(id: string): string {
+  const [, family, major, minor] = /^claude-([a-z]+)-(\d+)(?:-(\d+))?$/.exec(id) ?? []
+  if (!family) return id
+  return `${family.charAt(0).toUpperCase()}${family.slice(1)} ${minor ? `${major}.${minor}` : major}`
 }
 
 /** Smallest model first, so asking one of them again does not move it in the table. */
@@ -29,34 +28,41 @@ function place(model: string): number {
   return at < 0 ? 3 : at
 }
 
-function scores(answers: Answer[]): string {
-  if (answers.length === 0) return 'not asked yet'
-  const models = [...new Set(answers.map((row) => row.model))]
-    .sort((a, b) => place(a) - place(b) || a.localeCompare(b))
-  const days = (rows: Answer[]): string => [...new Set(rows.map((row) => row.date))].join(' and ')
-  const oneDay = new Set(answers.map((row) => row.date)).size === 1
-  const lines = models.map((model) => {
-    const mine = answers.filter((row) => row.model === model)
-    const before = score(mine.filter((row) => row.page === 'as it is'))
-    const after = score(mine.filter((row) => row.page === 'corrected'))
-    // Kept on one line, because the column is narrow and the numbers are what people look for.
-    const numbers = `${before}, then ${after}`.replaceAll(' ', '&nbsp;')
-    return `${model}: ${numbers}${oneDay ? '' : ` (${days(mine)})`}`
-  })
-  return [...lines, ...(oneDay ? [`asked ${days(answers)}`] : [])].join('<br>')
+/** "0/5 → 5/5", in bold when there were fewer right answers with the page as it is. Failed runs are counted apart. */
+function score(answers: Answer[]): string {
+  if (answers.length === 0) return 'not asked'
+  const [before, after] = (['as it is', 'corrected'] as const).map((page) => {
+    const asked = answers.filter((row) => row.page === page && row.right !== null)
+    return { right: asked.filter((row) => row.right).length, of: asked.length }
+  }) as [{ right: number; of: number }, { right: number; of: number }]
+  const failed = answers.filter((row) => row.right === null).length
+  // Kept on one line, because the numbers are what people look for.
+  const numbers = `${before.right}/${before.of}&nbsp;→&nbsp;${after.right}/${after.of}`
+  const fewer = before.right * after.of < after.right * before.of
+  return `${fewer ? `**${numbers}**` : numbers}${failed ? ` (${failed} failed)` : ''}`
+}
+
+function about(answers: Answer[]): string {
+  if (answers.length === 0) return 'No model has been asked yet.'
+  const days = [...new Set(answers.map((row) => row.date))].sort()
+  const asked = days.length === 1 ? `on ${days[0]}` : `between ${days[0]} and ${days.at(-1)}`
+  return `The numbers are right answers out of all runs: with the page as it is → with that one sentence corrected. Bold means fewer right answers with the page as it is. Asked ${asked}.`
 }
 
 function table(entries: Entry[], from: string): string {
+  const all = entries.flatMap((entry) => entry.answers)
+  const models = [...new Set(all.map((row) => row.model))].sort((a, b) => place(a) - place(b) || a.localeCompare(b))
+  const scores = (answers: Answer[]): string[] => models.map((model) => score(answers.filter((row) => row.model === model)))
+  const line = (cells: string[]): string => `| ${cells.join(' | ')} |`.replaceAll('|  |', '| |')
+  const head = ['The docs say', 'What happens', ...models.map(modelName)]
   const rows = entries.map((entry) => {
     const link = relative(from, entry.folder).split(sep).join('/')
-    const state = entry.fixedBy ? `[fixed](${entry.fixedBy})` : entry.state
-    return `| [${cell(`${entry.project} ${entry.version}`)}](${link}/): ${cell(entry.sentence)} | ${cell(entry.title)} | ${scores(entry.answers)} | ${state} |`
+    const state = entry.fixedBy ? `[fixed](${entry.fixedBy})` : entry.state === 'in the docs' ? 'still in the docs' : entry.state
+    const says = `[${cell(`${entry.project} ${entry.version}`)}](${link}/), ${state}: ${cell(entry.sentence)}`
+    return line([says, cell(entry.title), ...scores(entry.answers)])
   })
-  return [
-    '| The docs say | What happens | Right answers with the page as it is, then with the sentence corrected | State |',
-    '| --- | --- | --- | --- |',
-    ...rows,
-  ].join('\n')
+  if (entries.length > 1 && models.length > 0) rows.push(line([`All ${entries.length} entries`, '', ...scores(all)]))
+  return [about(all), '', line(head), line(head.map(() => '---')), ...rows].join('\n')
 }
 
 try {

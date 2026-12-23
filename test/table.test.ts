@@ -37,20 +37,44 @@ test('writes one row per entry between the markers and leaves the rest', async (
   assert.equal(await readFile(readme, 'utf8'), `Before.
 
 <!-- table start -->
-| The docs say | What happens | Right answers with the page as it is, then with the sentence corrected | State |
+The numbers are right answers out of all runs: with the page as it is → with that one sentence corrected. Bold means fewer right answers with the page as it is. Asked on 2026-01-02.
+
+| The docs say | What happens | Haiku 9.9 | Opus 9.9 |
 | --- | --- | --- | --- |
-| [Teapot 2.0.0](entries/kettle/): A filled kettle waits until you call \`boil()\`. | The kettle starts when it is filled | claude-haiku-9-9: 1&nbsp;of&nbsp;2,&nbsp;then&nbsp;2&nbsp;of&nbsp;2<br>claude-opus-9-9: 1&nbsp;of&nbsp;1,&nbsp;then&nbsp;1&nbsp;of&nbsp;1,&nbsp;1&nbsp;failed<br>asked 2026-01-02 | in the docs |
+| [Teapot 2.0.0](entries/kettle/), still in the docs: A filled kettle waits until you call \`boil()\`. | The kettle starts when it is filled | **1/2&nbsp;→&nbsp;2/2** | 1/1&nbsp;→&nbsp;1/1 (1 failed) |
 <!-- table end -->
 
 After | this.
 `)
 })
 
-test('says when an entry has not been asked about, and links what fixed it', async () => {
+test('adds up all entries when there is more than one', async () => {
+  const { top, entry, readme, run } = await repo([
+    row('claude-haiku-9-9', 'as it is', 1, false),
+    row('claude-haiku-9-9', 'corrected', 1, true),
+    row('claude-opus-9-9', 'as it is', 1, true),
+    row('claude-opus-9-9', 'corrected', 1, true),
+  ])
+  await cp(entry, join(top, 'entries', 'other'), { recursive: true })
+  await writeFile(join(top, 'entries', 'other', 'answers.json'), JSON.stringify([
+    row('claude-haiku-9-9', 'as it is', 1, true),
+    row('claude-haiku-9-9', 'corrected', 1, true),
+  ]))
+  await run()
+  const written = await readFile(readme, 'utf8')
+  assert.match(written, /\| \*\*0\/1&nbsp;→&nbsp;1\/1\*\* \| 1\/1&nbsp;→&nbsp;1\/1 \|/)
+  assert.match(written, /entries\/other\/\), still in the docs: .*\| 1\/1&nbsp;→&nbsp;1\/1 \| not asked \|/)
+  assert.match(written, /\| All 2 entries \| \| \*\*1\/2&nbsp;→&nbsp;2\/2\*\* \| 1\/1&nbsp;→&nbsp;1\/1 \|$/m)
+})
+
+test('says when nothing has been asked yet, and links what fixed an entry', async () => {
   const { entry, readme, run } = await repo()
   await setFields(entry, { state: 'fixed', fixedBy: 'https://example.test/pull/1' })
   await run()
-  assert.match(await readFile(readme, 'utf8'), /\| not asked yet \| \[fixed\]\(https:\/\/example\.test\/pull\/1\) \|/)
+  const written = await readFile(readme, 'utf8')
+  assert.match(written, /\| The docs say \| What happens \|$/m)
+  assert.match(written, /\| \[Teapot 2\.0\.0\]\(entries\/kettle\/\), \[fixed\]\(https:\/\/example\.test\/pull\/1\): A filled/)
+  assert.match(written, /No model has been asked yet\./)
 })
 
 test('a bar or a line break in a text does not break the table', async () => {
@@ -80,21 +104,18 @@ test('a README without the markers is refused', async () => {
 })
 
 test('lists the models in one order, however the answers were stored', async () => {
-  const { readme, run } = await repo(['opus', 'other', 'sonnet', 'haiku'].map(
-    (name) => row(`claude-${name}-9-9`, 'as it is', 1, true),
+  const { readme, run } = await repo(['claude-opus-9-9', 'something-else', 'claude-sonnet-9', 'claude-haiku-9-9'].map(
+    (model) => row(model, 'as it is', 1, true),
   ))
   await run()
-  const listed = [...(await readFile(readme, 'utf8')).matchAll(/claude-(\w+)-9-9:/g)].map((match) => match[1])
-  assert.deepEqual(listed, ['haiku', 'sonnet', 'opus', 'other'])
+  assert.match(await readFile(readme, 'utf8'), /\| What happens \| Haiku 9\.9 \| Sonnet 9 \| Opus 9\.9 \| something-else \|$/m)
 })
 
-test('gives each model its own date when they were asked on different days', async () => {
+test('says from when to when it was asked, if that was not one day', async () => {
   const { readme, run } = await repo([
-    row('claude-haiku-9-9', 'as it is', 1, true, '2026-01-02'),
-    row('claude-opus-9-9', 'as it is', 1, true, '2026-03-04'),
+    row('claude-haiku-9-9', 'as it is', 1, true, '2026-03-04'),
+    row('claude-opus-9-9', 'as it is', 1, true, '2026-01-02'),
   ])
   await run()
-  const written = await readFile(readme, 'utf8')
-  assert.match(written, /claude-haiku-9-9: [^<|]* \(2026-01-02\)<br>claude-opus-9-9: [^<|]* \(2026-03-04\) \|/)
-  assert.doesNotMatch(written, /asked 2026/)
+  assert.match(await readFile(readme, 'utf8'), /Asked between 2026-01-02 and 2026-03-04\./)
 })
