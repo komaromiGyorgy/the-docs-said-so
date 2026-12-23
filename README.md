@@ -1,8 +1,8 @@
 # The docs said so
 
-Docs can be wrong. When an AI reads them, it can get things wrong too, even things it knew before.
+Docs can be wrong. An AI that reads them can repeat the mistake, even when it knew the right answer before.
 
-Here's one test. Claude Opus 5.6 got the same question about Nuxt ten times from memory, ten times with the docs page in front of it, and ten times with one sentence on that page fixed:
+Here's one test. I asked Claude Opus 5.6 one question about Nuxt in three ways, ten times each: without the docs, with the docs page, and with the same page after I fixed one wrong sentence.
 
 ![Ten tries each for Claude Opus 5.6 on the same question. From memory, without the docs: 10 of 10 right. After reading the docs page: 1 of 10 right. After reading it with one sentence fixed: 10 of 10 right.](docs/opus.svg)
 
@@ -212,6 +212,6 @@ Two of the proofs open a real browser. If it's missing, their `run.sh` tells you
 
 ## How I made this
 
-Claude Code wrote most of the code and text here. I told it what I wanted and where to go next.
+Claude Code found the four sentences, built the proofs and wrote most of the text. I told it what I wanted and where to go next.
 
 The scripts and texts are under the MIT licence. The copied docs pages belong to Nuxt and Vitest, and each has its own licence file next to it.
