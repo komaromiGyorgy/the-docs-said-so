@@ -23,9 +23,16 @@ function score(rows: Answer[]): string {
   return `${right} of ${rows.length - failed}${failed ? `, ${failed} failed` : ''}`
 }
 
+/** Smallest model first, so asking one of them again does not move it in the table. */
+function place(model: string): number {
+  const at = ['haiku', 'sonnet', 'opus'].findIndex((family) => model.includes(family))
+  return at < 0 ? 3 : at
+}
+
 function scores(answers: Answer[]): string {
   if (answers.length === 0) return 'not asked yet'
   const models = [...new Set(answers.map((row) => row.model))]
+    .sort((a, b) => place(a) - place(b) || a.localeCompare(b))
   return models.map((model) => {
     const mine = answers.filter((row) => row.model === model)
     const before = score(mine.filter((row) => row.page === 'as it is'))

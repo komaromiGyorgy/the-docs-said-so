@@ -78,3 +78,12 @@ test('a README without the markers is refused', async () => {
   assert.match(ran.err, /<!-- table start -->/)
   assert.equal(await readFile(readme, 'utf8'), 'No markers here.\n')
 })
+
+test('lists the models in one order, however the answers were stored', async () => {
+  const { readme, run } = await repo(['opus', 'other', 'sonnet', 'haiku'].map(
+    (name) => row(`claude-${name}-9-9`, 'as it is', 1, true),
+  ))
+  await run()
+  const listed = [...(await readFile(readme, 'utf8')).matchAll(/claude-(\w+)-9-9:/g)].map((match) => match[1])
+  assert.deepEqual(listed, ['haiku', 'sonnet', 'opus', 'other'])
+})
