@@ -1,0 +1,27 @@
+{
+  "name": "the-docs-said-so",
+  "version": "0.1.0",
+  "description": "A log of documentation sentences that make AI answer wrong, each with a runnable proof.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "license": "MIT",
+  "repository": "github:komaromiGyorgy/the-docs-said-so",
+  "files": [
+    "scripts",
+    "entries"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test \"test/*.test.ts\"",
+    "check": "node scripts/check.ts",
+    "ask": "node scripts/ask.ts",
+    "table": "node scripts/table.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

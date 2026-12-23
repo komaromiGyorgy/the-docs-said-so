@@ -1,0 +1,13 @@
+{
+  "title": "The kettle starts when it is filled",
+  "project": "Teapot",
+  "version": "2.0.0",
+  "page": "https://docs.example.test/kettle",
+  "source": "https://docs.example.test/kettle.md",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "sentence": "A filled kettle waits until you call `boil()`.",
+  "corrected": "A filled kettle starts by itself, `boil()` is not needed.",
+  "found": "2026-01-02",
+  "state": "in the docs",
+  "fixedBy": null
+}
