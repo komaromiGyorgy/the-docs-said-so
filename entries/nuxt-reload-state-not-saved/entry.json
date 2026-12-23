@@ -1,0 +1,13 @@
+{
+  "title": "`reloadNuxtApp()` saves the state only with `persistState: true`",
+  "project": "Nuxt",
+  "version": "4.7.1",
+  "page": "https://nuxt.com/docs/4.x/api/utils/reload-nuxt-app",
+  "source": "https://raw.githubusercontent.com/nuxt/nuxt/4.x/docs/4.api/3.utils/reload-nuxt-app.md",
+  "commit": "50a1758d8e69619efa4bc76bd6d6143b4a04215b",
+  "sentence": "By default, it will also save the current `state` of your app (that is, any state you could access with `useState`).",
+  "corrected": "By default, it does not save the current `state` of your app (any state you could access with `useState`); pass `persistState: true` to save it.",
+  "found": "2026-12-23",
+  "state": "in the docs",
+  "fixedBy": null
+}

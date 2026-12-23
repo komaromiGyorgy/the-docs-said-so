@@ -1,0 +1,11 @@
+== install
+node v26.14.0, nuxt 4.7.1
+
+== build
+exit status of nuxt build: 0
+
+== reload, with experimental.restoreState: true
+reloadNuxtApp(): count before 3, after 0; sessionStorage keys written: nuxt:reload
+reloadNuxtApp({ persistState: true }): count before 3, after 3; sessionStorage keys written: nuxt:reload, nuxt:reload:state
+
+as described: the state is saved only with persistState: true
