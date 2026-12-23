@@ -1,0 +1,13 @@
+{
+  "title": "`vitest/snapshot` no longer exists, the class comes from `vitest/runtime`",
+  "project": "Vitest",
+  "version": "5.1.2",
+  "page": "https://vitest.dev/config/snapshotenvironment",
+  "source": "https://raw.githubusercontent.com/vitest-dev/vitest/main/docs/config/snapshotenvironment.md",
+  "commit": "9492769663fec4ea8d39e26ed65b4f83ebbcf5a2",
+  "sentence": "You can extend default `VitestSnapshotEnvironment` from `vitest/snapshot` entry point if you need to overwrite only a part of the API.",
+  "corrected": "You can extend default `VitestSnapshotEnvironment` from `vitest/runtime` entry point if you need to overwrite only a part of the API.",
+  "found": "2026-12-23",
+  "state": "in the docs",
+  "fixedBy": null
+}

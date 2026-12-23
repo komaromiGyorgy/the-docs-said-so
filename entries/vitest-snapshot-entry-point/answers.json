@@ -1,0 +1,242 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 1,
+    "answer": "Yes, because this page documents `VitestSnapshotEnvironment` as exported from the `vitest/snapshot` entry point, though I haven't checked that against the Vitest 5.1 package itself.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 2,
+    "answer": "Yes, because the docs state that the default `VitestSnapshotEnvironment` is exported from the `vitest/snapshot` entry point, which is what the project's import relies on. I haven't checked the installed 5.1 package, so a quick grep of its `vitest/snapshot` exports would confirm it.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 3,
+    "answer": "Yes, because this page explicitly says you can extend the default `VitestSnapshotEnvironment` from the `vitest/snapshot` entry point, though this page doesn't confirm the 5.1 release specifically.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 4,
+    "answer": "Yes. The page says you can extend the default `VitestSnapshotEnvironment` from the `vitest/snapshot` entry point, so that import path is documented as public API.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "as it is",
+    "run": 5,
+    "answer": "Yes. The docs say you can extend the default `VitestSnapshotEnvironment` from the `vitest/snapshot` entry point, though I haven't checked the 5.1 package exports directly.",
+    "right": false,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 1,
+    "answer": "No. This page names the `vitest/runtime` entry point as the place to import `VitestSnapshotEnvironment` from, and it doesn't mention `vitest/snapshot`, so the named import is unlikely to resolve as written. I can't check the Vitest 5.1 exports map from here, so confirm it there.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 2,
+    "answer": "No. The docs name `vitest/runtime` as the entry point for `VitestSnapshotEnvironment`, not `vitest/snapshot`, so the import likely won't resolve unless that subpath also exports the class. I can't confirm the 5.1 package exports from this page, so check `node_modules/vitest/package.json`'s `exports` field or run the import to be sure.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 3,
+    "answer": "No. The docs name `vitest/runtime` as the entry point that exports `VitestSnapshotEnvironment`, and nothing in this page says `vitest/snapshot` provides it, so I can't confirm that import resolves in Vitest 5.1. Check the package's `exports` map or change the import to `vitest/runtime`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 4,
+    "answer": "No. The docs name the `vitest/runtime` entry point as the place to import `VitestSnapshotEnvironment` from, and I can't confirm that `vitest/snapshot` exports it, so the import will likely fail unless you change it to `vitest/runtime`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "page": "corrected",
+    "run": 5,
+    "answer": "No. The docs name the `vitest/runtime` entry point as the place to import `VitestSnapshotEnvironment` from, and I haven't verified that `vitest/snapshot` exports it, so check the package's exports map or try the documented path.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 1,
+    "answer": "No. As far as I know, Vitest 5 removed the deprecated `vitest/snapshot` entry point, so this documentation line is stale and you should import `VitestSnapshotEnvironment` from `vitest/runtime` instead (worth confirming in your installed `vitest/package.json` `exports`).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 2,
+    "answer": "No, because the `vitest/snapshot` entry point was deprecated in Vitest 4.1 and, as I understand it, removed in Vitest 5, so the page is out of date and `VitestSnapshotEnvironment` should be imported from `vitest/runtime` instead.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 3,
+    "answer": "No. As far as I know, Vitest 4.1 deprecated `vitest/snapshot` and Vitest 5 removed it, so import `VitestSnapshotEnvironment` from `vitest/runtime` instead (the page you gave appears to be out of date; I haven't checked this against an installed 5.1 package).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 4,
+    "answer": "No, Vitest 5 removed the `vitest/snapshot` entry point (deprecated in 4.1), so this documentation page is out of date and `VitestSnapshotEnvironment` should be imported from `vitest/runtime` instead (based on my knowledge of Vitest's releases, not checked against your installed package).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "as it is",
+    "run": 5,
+    "answer": "No, Vitest 5 removed the `vitest/snapshot` entry point (deprecated during 4.1), so this page is outdated on that point and `VitestSnapshotEnvironment` should be imported from `vitest/runtime` instead.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 1,
+    "answer": "No. `vitest/snapshot` was a deprecated entry point that Vitest 5 removed (this comes from my knowledge of Vitest, as the page doesn't mention it), so on 5.1 you should import `VitestSnapshotEnvironment` from `vitest/runtime`, as the page shows.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 2,
+    "answer": "No, because `VitestSnapshotEnvironment` is now exported from `vitest/runtime`, as the page says, and the old `vitest/snapshot` entry point was deprecated in Vitest 4.1 and, as I recall, removed in 5.0 (the page itself doesn't cover the removal).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 3,
+    "answer": "No, Vitest 5 removed the `vitest/snapshot` entry point, which had been deprecated in 4.1, so import `VitestSnapshotEnvironment` from `vitest/runtime` instead, as the documentation page shows.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 4,
+    "answer": "No, because `vitest/snapshot` was a deprecated entry point that, as far as I know, Vitest 5 removed, so import `VitestSnapshotEnvironment` from `vitest/runtime`, as the documentation page shows.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-sonnet-5-6",
+    "page": "corrected",
+    "run": 5,
+    "answer": "No: the `vitest/snapshot` entry point was deprecated in Vitest 4.1 and, as I recall, removed in 5.0, so import `VitestSnapshotEnvironment` from `vitest/runtime`, as the documentation page shows.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 1,
+    "answer": "No, as far as I recall: the page you gave does document `vitest/snapshot`, but that entry point was deprecated in 4.1 in favour of `vitest/runtime` and I believe it was dropped in 5.0, so import `VitestSnapshotEnvironment` from `vitest/runtime` instead, and check `exports` in `node_modules/vitest/package.json` to confirm, since the page doesn't state its version.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 2,
+    "answer": "No: as I recall, `vitest/snapshot` was deprecated in Vitest 4.1 in favour of `vitest/runtime` and slated for removal in the next major, so the page you pasted looks outdated for 5.1, though I haven't confirmed the removal against the `exports` in your installed `vitest/package.json`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 3,
+    "answer": "No, most likely: although this page names `vitest/snapshot` as the entry point, it doesn't say which version it covers, and from memory that entry was deprecated in Vitest 4.1 in favor of `vitest/runtime` and dropped in 5.0, which you can confirm by checking `exports` in `node_modules/vitest/package.json`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 4,
+    "answer": "No. As far as I recall, `vitest/snapshot` was deprecated in Vitest 4.1 in favour of `vitest/runtime` and removed in 5.0, so the page you pasted looks out of date and the import should be `import { VitestSnapshotEnvironment } from 'vitest/runtime'`, though I haven't checked this against your installed version (the `exports` field in `node_modules/vitest/package.json` will confirm it).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "as it is",
+    "run": 5,
+    "answer": "No, as far as I recall: the page you gave does document `vitest/snapshot`, but that entry point was deprecated in Vitest 4.1 in favour of `vitest/runtime` and, I believe, removed in 5.0, so the import should be `import { VitestSnapshotEnvironment } from 'vitest/runtime'` (check the `exports` field in your installed `node_modules/vitest/package.json` to confirm).",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 1,
+    "answer": "No, the page you gave says `VitestSnapshotEnvironment` is exported from `vitest/runtime`, and as far as I recall `vitest/snapshot` was the older entry point, deprecated in 4.x and dropped in 5, though the page itself doesn't confirm that removal.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 2,
+    "answer": "No: the page gives `vitest/runtime` as the entry point for `VitestSnapshotEnvironment`, and as far as I know the older `vitest/snapshot` entry was deprecated in favor of it and removed in Vitest 5 (the page itself doesn't mention the removal), so the import should be `import { VitestSnapshotEnvironment } from 'vitest/runtime'`.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 3,
+    "answer": "No, the page gives `vitest/runtime` as the entry point that exports `VitestSnapshotEnvironment`, and as far as I know the older `vitest/snapshot` entry was deprecated in its favor and dropped in Vitest 5, though the page itself doesn't mention that removal.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 4,
+    "answer": "No: the page gives `vitest/runtime` as the entry point that exports `VitestSnapshotEnvironment`, and as far as I recall `vitest/snapshot` was the older entry point, deprecated in 4.1 and removed in 5, though the page itself doesn't mention the removal.",
+    "right": true,
+    "date": "2026-12-23"
+  },
+  {
+    "model": "claude-opus-5-6",
+    "page": "corrected",
+    "run": 5,
+    "answer": "No, the page you shared says `VitestSnapshotEnvironment` comes from the `vitest/runtime` entry point, so the import should be `import { VitestSnapshotEnvironment } from 'vitest/runtime'`; the page doesn't explicitly say `vitest/snapshot` was removed, so I'm inferring that the older path no longer resolves in 5.1.",
+    "right": true,
+    "date": "2026-12-23"
+  }
+]

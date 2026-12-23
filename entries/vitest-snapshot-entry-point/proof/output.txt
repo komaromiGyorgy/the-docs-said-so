@@ -1,0 +1,51 @@
+== install
+vitest/5.1.2 linux-x64 node-v26.14.0
+
+== 1. the environment imports from vitest/snapshot
+
+ RUN  v5.1.2 .
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯⎯ Test Run Error ⎯⎯⎯⎯⎯⎯⎯
+Error: "./snapshot" is not exported under the conditions ["node", "development", "import"] from package ./node_modules/vitest (see exports field in ./node_modules/vitest/package.json)
+  Plugin: builtin:vite-resolve
+ ❯ EnvironmentPluginContainer.resolveId node_modules/vite/dist/node/chunks/node.js:9039:19
+ ❯ ResolveIdContext.resolve node_modules/vite/dist/node/chunks/node.js:9297:13
+ ❯ EnvironmentPluginContainer.resolveId node_modules/vite/dist/node/chunks/node.js:9039:19
+ ❯ TransformPluginContext.resolve node_modules/vite/dist/node/chunks/node.js:9297:13
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:28596:22
+ ❯ node_modules/vite/dist/node/chunks/node.js:28703:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:28676:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:9138:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19892:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  no tests
+      Tests  no tests
+     Errors  1 error
+   Start at  12:51:16
+   Duration  1.99s
+
+exit status of vitest: 1
+
+== 2. the environment imports from vitest/runtime
+
+ RUN  v5.1.2 .
+
+
+  Snapshots  1 written
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:51:25
+   Duration  2.96s (transform 53%, worker 38%, import 6%, tests 3%)
+
+exit status of vitest: 0
+first line of the snapshot file: // custom header
+
+as described: vitest/snapshot does not resolve, vitest/runtime has the class
