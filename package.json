@@ -1,7 +1,7 @@
 {
   "name": "the-docs-said-so",
   "version": "0.1.0",
-  "description": "A log of documentation sentences that make AI answer wrong, each with a runnable proof.",
+  "description": "A log of documentation sentences that are wrong, each with a runnable proof and what AI models answered.",
   "private": true,
   "type": "module",
   "engines": {

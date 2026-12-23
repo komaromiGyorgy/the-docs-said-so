@@ -18,8 +18,8 @@ test('the table in the README is up to date', async () => {
 })
 
 for (const entry of entries) {
-  test(`${entry.name} has its README and the proof with its output`, async () => {
-    for (const file of ['README.md', 'proof/run.sh', 'proof/output.txt']) {
+  test(`${entry.name} has its README, the licence of the page and the proof with its output`, async () => {
+    for (const file of ['README.md', 'page.LICENSE', 'proof/run.sh', 'proof/output.txt']) {
       await access(join(entry.folder, file))
     }
   })
@@ -38,6 +38,21 @@ for (const entry of entries) {
     assert.ok(readme.includes(entry.corrected), 'quotes the correction')
   })
 }
+
+test('the output shown in the README is what check and ask really print', async () => {
+  const readme = await readFile(join(root, 'README.md'), 'utf8')
+  const said = { 'in the docs': 'still in the docs', fixed: 'fixed, the sentence is not in the docs' }
+  const printed = entries.map((entry) => `${entry.name}: ${said[entry.state]}\n`).join('')
+  assert.ok(readme.includes(`$ npm run check\n${printed}`))
+
+  const line = /^(haiku|sonnet|opus), (as it is|corrected), run (\d+): (right|wrong)\. (.+)$/m.exec(readme)
+  assert.ok(line, 'one line of ask is quoted')
+  const [, model, page, run, verdict, answer] = line
+  assert.ok(entries.some((entry) => entry.answers.some((row) => (
+    row.model.includes(model!) && row.page === page && row.run === Number(run)
+      && row.right === (verdict === 'right') && row.answer?.replace(/\s+/g, ' ') === answer
+  ))), 'the quoted answer is in an answers.json')
+})
 
 test('the workflows test on Node 22 and 24 and check every week', async () => {
   const testing = await readFile(join(root, '.github', 'workflows', 'test.yml'), 'utf8')
